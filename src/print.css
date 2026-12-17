@@ -1,0 +1,109 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 14mm;
+  }
+
+  @page od-deck {
+    size: 16in 9in;
+    margin: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  :root,
+  [data-theme="dark"],
+  .dark,
+  [data-print-profile="paper"] {
+    --od-canvas: #FFFFFF;
+    --od-fg: #0A0A0A;
+    --od-fg-strong: #0A0A0A;
+    --od-fg-body: #262626;
+    --od-fg-body-strong: #0A0A0A;
+    --od-fg-muted: #555555;
+    --od-hairline: #D8D8D8;
+    --od-hairline-strong: #999999;
+    --od-control-border: #767676;
+    --od-surface-soft: #FFFFFF;
+    --od-surface-card: #FFFFFF;
+    --od-surface-hover: #F5F5F5;
+    --od-primary-fg: #D60057;
+    --od-primary-solid: #D60057;
+    --od-primary-solid-hover: #B00048;
+    --od-primary-tint: #FFF5F9;
+    --od-row-alt: #FAFAFA;
+    background: #FFFFFF;
+    color: #0A0A0A;
+    color-scheme: light;
+  }
+
+  :root[data-print-profile="deck"],
+  [data-theme="dark"][data-print-profile="deck"],
+  .dark[data-print-profile="deck"],
+  [data-print-profile="deck"],
+  .od-print-deck {
+    page: od-deck;
+    --od-canvas: #0A0A0A;
+    --od-fg: #FFFFFF;
+    --od-fg-strong: #FFFFFF;
+    --od-fg-body: #CCCCCC;
+    --od-fg-body-strong: #E6E6E6;
+    --od-fg-muted: #A0A0A0;
+    --od-hairline: #2E2E2E;
+    --od-hairline-strong: #454545;
+    --od-surface-soft: #121212;
+    --od-surface-card: #141414;
+    --od-surface-hover: #222222;
+    --od-primary-fg: #FF1A7C;
+    --od-primary-solid: #D60057;
+    --od-primary-solid-hover: #B00048;
+    --od-primary-tint: rgba(255, 26, 124, 0.14);
+    --od-row-alt: #191919;
+    background: #0A0A0A;
+    color: #FFFFFF;
+    color-scheme: dark;
+    margin: 0;
+  }
+
+  [data-print-profile="deck"] body,
+  .od-print-deck body {
+    margin: 0;
+    background: #0A0A0A;
+    color: #FFFFFF;
+  }
+
+  .od-slide {
+    width: 100vw;
+    height: 100vh;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden;
+  }
+
+  .od-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  .od-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}
