@@ -166,6 +166,7 @@ describe('static showcase site generator', () => {
         'social-linkedin-carousel-1080x1350.html',
         'social-youtube-thumb-1280x720.html',
         'subtitles-optiond.ass',
+        'subtitles-optiond-9x16.ass',
         'ffmpeg-video-16x9.sh',
         'ffmpeg-video-9x16.sh',
         'ffmpeg-audio-loudness.sh',
@@ -224,6 +225,8 @@ describe('static showcase site generator', () => {
     expect(html).toContain(SIGNATURE);
     expect(html).not.toMatch(FORBIDDEN_SIGNATURE_PATTERN);
     expect(html).not.toContain('<!--');
+    expect(html).not.toContain('<img src="./logos/optiond-logo-adaptive.svg"');
+    expect(html).toContain('fill="var(--od-brand-magenta, currentColor)">/D</tspan>');
   });
 
   it('passes od-ds lint on src/site/site.css and copied templates', () => {
@@ -339,6 +342,9 @@ describe('static showcase site generator', () => {
 
     const codeFiles = [
       path.join(SITE_SRC_DIR, 'site.js'),
+      path.join(SITE_SRC_DIR, 'catalog.mjs'),
+      path.join(SITE_SRC_DIR, 'sections.mjs'),
+      path.join(SITE_SRC_DIR, 'document.mjs'),
       BUILD_SITE_SCRIPT,
       path.join(REPO_ROOT, 'test', 'site', 'site.test.ts'),
     ];

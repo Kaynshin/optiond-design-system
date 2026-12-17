@@ -18,8 +18,11 @@ export interface ThemeToggleProps
   storageKey?: string;
   lightLabel?: string;
   darkLabel?: string;
+  toggleLabel?: string;
   showLabel?: boolean;
 }
+
+const THEME_SYNC_EVENT = 'od-theme-change';
 
 function isTheme(value: string | null): value is Theme {
   return value === 'light' || value === 'dark';
@@ -78,8 +81,9 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
     defaultTheme = 'light',
     onThemeChange,
     storageKey = 'od-theme',
-    lightLabel = 'Switch to light theme',
-    darkLabel = 'Switch to dark theme',
+    lightLabel = 'Light',
+    darkLabel = 'Dark',
+    toggleLabel = 'Dark theme',
     showLabel = true,
     className,
     onClick,
@@ -103,6 +107,22 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
     applyThemeToDocument(resolved);
   }, [isControlled, theme, defaultTheme, storageKey]);
 
+  useEffect(() => {
+    if (isControlled || typeof window === 'undefined') {
+      return;
+    }
+    const handleSync = (event: Event) => {
+      const detail = (event as CustomEvent<{ storageKey?: string; theme?: Theme }>).detail;
+      if (detail && detail.storageKey === storageKey && detail.theme && isTheme(detail.theme)) {
+        setInternalTheme(detail.theme);
+      }
+    };
+    window.addEventListener(THEME_SYNC_EVENT, handleSync);
+    return () => {
+      window.removeEventListener(THEME_SYNC_EVENT, handleSync);
+    };
+  }, [isControlled, storageKey]);
+
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     onClick?.(event);
     if (event.defaultPrevented) {
@@ -113,6 +133,13 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
       setInternalTheme(nextTheme);
       applyThemeToDocument(nextTheme);
       writeStoredTheme(storageKey, nextTheme);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(
+          new CustomEvent(THEME_SYNC_EVENT, {
+            detail: { storageKey, theme: nextTheme },
+          }),
+        );
+      }
     }
     onThemeChange?.(nextTheme);
   };
@@ -125,7 +152,7 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
       type="button"
       className={classes}
       aria-pressed={isDark}
-      aria-label={ariaLabel ?? (isDark ? lightLabel : darkLabel)}
+      aria-label={ariaLabel ?? toggleLabel}
       onClick={handleClick}
       {...rest}
     >
@@ -156,7 +183,7 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
         )}
       </span>
       {showLabel ? (
-        <span className="od-theme-toggle-label">{isDark ? 'Dark' : 'Light'}</span>
+        <span className="od-theme-toggle-label">{isDark ? darkLabel : lightLabel}</span>
       ) : null}
     </button>
   );

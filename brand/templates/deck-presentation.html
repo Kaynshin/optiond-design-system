@@ -23,8 +23,10 @@
       padding: 4rem 5rem;
       box-sizing: border-box;
     }
-    .od-slide + .od-slide {
-      border-top: 1px solid var(--od-hairline);
+    @media screen {
+      .od-slide + .od-slide {
+        border-top: 1px solid var(--od-hairline);
+      }
     }
     .od-slide-header {
       display: flex;
@@ -118,6 +120,9 @@
       align-items: center;
       text-align: center;
     }
+    .od-closing .od-slide-header {
+      width: 100%;
+    }
     .od-closing h2 {
       font-size: 3rem;
       max-width: none;
@@ -132,7 +137,7 @@
 <body>
   <section class="od-slide">
     <div class="od-slide-header">
-      <img class="od-deck-logo" src="../logos/optiond-logo-adaptive.svg" alt="Option/D" width="140" height="42">
+      <svg class="od-deck-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="140" height="42" role="img" aria-label="Option/D"><text x="160" y="68" text-anchor="middle" font-family="var(--od-font-sans)" font-size="60" font-weight="700" letter-spacing="-0.04em" fill="currentColor">Option<tspan fill="var(--od-brand-magenta)">/D</tspan></text></svg>
       <p class="od-slide-kicker">Présentation — décembre 2026</p>
     </div>
     <div>
@@ -144,7 +149,7 @@
 
   <section class="od-slide">
     <div class="od-slide-header">
-      <img class="od-deck-logo" src="../logos/optiond-logo-adaptive.svg" alt="Option/D" width="140" height="42">
+      <svg class="od-deck-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="140" height="42" role="img" aria-label="Option/D"><text x="160" y="68" text-anchor="middle" font-family="var(--od-font-sans)" font-size="60" font-weight="700" letter-spacing="-0.04em" fill="currentColor">Option<tspan fill="var(--od-brand-magenta)">/D</tspan></text></svg>
       <p class="od-slide-kicker">02 — Cadre éditorial</p>
     </div>
     <div class="od-columns">
@@ -173,7 +178,7 @@
 
   <section class="od-slide od-closing">
     <div class="od-slide-header">
-      <img class="od-deck-logo" src="../logos/optiond-logo-adaptive.svg" alt="Option/D" width="140" height="42">
+      <svg class="od-deck-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="140" height="42" role="img" aria-label="Option/D"><text x="160" y="68" text-anchor="middle" font-family="var(--od-font-sans)" font-size="60" font-weight="700" letter-spacing="-0.04em" fill="currentColor">Option<tspan fill="var(--od-brand-magenta)">/D</tspan></text></svg>
       <p class="od-slide-kicker">03 — Merci</p>
     </div>
     <div>

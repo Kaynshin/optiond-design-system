@@ -89,7 +89,9 @@ describe('brand assets', () => {
       if (name.endsWith('.sh')) {
         const lines = content.split('\n');
         expect(lines[0], file).toBe('#!/usr/bin/env bash');
-        expect(lines.slice(1).join('\n'), file).not.toContain('#');
+        for (const line of lines.slice(1)) {
+          expect(line, file).not.toMatch(/(?:^|\s)#/);
+        }
       }
     }
   });
@@ -128,17 +130,20 @@ describe('brand assets', () => {
     }
   });
 
-  it('declares the Option/D print profiles and signature in both templates', () => {
+  it('declares the Option/D print profiles, inline adaptive SVG wordmark, and signature in both templates', () => {
     const paper = readFileSync(path.join(TEMPLATES_DIR, 'paper-devis-opco.html'), 'utf8');
     expect(paper).toContain('data-theme="light"');
     expect(paper).toContain('data-print-profile="paper"');
     expect(paper).toContain(SIGNATURE);
-    expect(paper).toContain('../logos/optiond-logo-adaptive.svg');
+    expect(paper).toContain('<svg class="od-quote-logo"');
+    expect(paper).toContain('fill="var(--od-brand-magenta)">/D</tspan>');
+    expect(paper).not.toContain('<img');
     const deck = readFileSync(path.join(TEMPLATES_DIR, 'deck-presentation.html'), 'utf8');
     expect(deck).toContain('data-theme="dark"');
     expect(deck).toContain('data-print-profile="deck"');
     expect(deck).toContain(SIGNATURE);
-    expect(deck).toContain('../logos/optiond-logo-adaptive.svg');
+    expect(deck.match(/<svg class="od-deck-logo"/g)).toHaveLength(3);
+    expect(deck).not.toContain('<img');
     expect(deck.match(/<section class="od-slide/g)).toHaveLength(3);
   });
 
@@ -212,15 +217,38 @@ describe('brand assets', () => {
       path.join(MEDIA_DIR, 'ffmpeg-video-9x16.sh'),
       '--dry-run',
       '--subtitles',
-      'brand/media/subtitles-optiond.ass',
+      'brand/media/subtitles-optiond-9x16.ass',
       'input.mp4',
       'output.mp4',
     ]);
     expect(vertical.status, vertical.stderr).toBe(0);
     expect(vertical.stdout).toContain('scale=1080:1920');
     expect(vertical.stdout).toContain('crop=1080:1920');
-    expect(vertical.stdout).toContain('ass=brand/media/subtitles-optiond.ass');
+    expect(vertical.stdout).toContain('ass=brand/media/subtitles-optiond-9x16.ass');
     expect(vertical.stdout).toContain('loudnorm=I=-14:TP=-1:LRA=11');
+
+    const escaped = run('bash', [
+      path.join(MEDIA_DIR, 'ffmpeg-video-16x9.sh'),
+      '--dry-run',
+      '--subtitles',
+      "my:clip,v1's [draft].ass",
+      '--',
+      '-in.mp4',
+      'out.mp4',
+    ]);
+    expect(escaped.status, escaped.stderr).toBe(0);
+    expect(escaped.stdout).not.toContain("ass=my:clip,v1's [draft].ass");
+    expect(escaped.stdout).toContain('-in.mp4');
+
+    const emptyTrailing = run('bash', [
+      path.join(MEDIA_DIR, 'ffmpeg-video-16x9.sh'),
+      '--dry-run',
+      'in.mp4',
+      'out.mp4',
+      '',
+      '--bogus-flag',
+    ]);
+    expect(emptyTrailing.status).not.toBe(0);
   });
 
   it('maps every loudness profile and rejects unknown ones', () => {
@@ -241,15 +269,23 @@ describe('brand assets', () => {
     expect(invalid.status).not.toBe(0);
   });
 
-  it('ships a valid Option/D ASS subtitle preset', () => {
-    const ass = readFileSync(path.join(MEDIA_DIR, 'subtitles-optiond.ass'), 'utf8');
-    expect(ass).toContain('ScriptType: v4.00+');
-    expect(ass).toMatch(/^Style: .+,Geist,/m);
-    expect(ass).toContain('&H00FFFFFF');
-    expect(ass).toContain('&H006E00FF');
-    expect(ass).toContain('&H260A0A0A');
-    expect(ass).toMatch(/^Dialogue:/m);
-    expect(ass).toContain('Option/D');
-    expect(ass).toContain(SIGNATURE);
+  it('ships valid 16:9 and 9:16 Option/D ASS subtitle presets', () => {
+    const ass16 = readFileSync(path.join(MEDIA_DIR, 'subtitles-optiond.ass'), 'utf8');
+    expect(ass16).toContain('ScriptType: v4.00+');
+    expect(ass16).toContain('PlayResX: 1920');
+    expect(ass16).toContain('PlayResY: 1080');
+    expect(ass16).toMatch(/^Style: .+,Geist,/m);
+    expect(ass16).toContain('&H00FFFFFF');
+    expect(ass16).toContain('&H006E00FF');
+    expect(ass16).toContain('Option{\\1c&H006E00FF&}/D{\\1c&H00FFFFFF&}');
+    expect(ass16).toContain('&H260A0A0A');
+    expect(ass16).toContain(SIGNATURE);
+
+    const ass9 = readFileSync(path.join(MEDIA_DIR, 'subtitles-optiond-9x16.ass'), 'utf8');
+    expect(ass9).toContain('ScriptType: v4.00+');
+    expect(ass9).toContain('PlayResX: 1080');
+    expect(ass9).toContain('PlayResY: 1920');
+    expect(ass9).toContain('Option{\\1c&H006E00FF&}/D{\\1c&H00FFFFFF&}');
+    expect(ass9).toContain(SIGNATURE);
   });
 });

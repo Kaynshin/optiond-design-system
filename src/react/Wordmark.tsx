@@ -20,7 +20,7 @@ export function Wordmark({
   className,
   ...rest
 }: WordmarkProps) {
-  const Tag: WordmarkElement = as ?? (href ? 'a' : 'span');
+  const Tag: WordmarkElement = as ?? (href !== undefined ? 'a' : 'span');
   const classes = ['od-wordmark', `od-wordmark-${size}`, className].filter(Boolean).join(' ');
 
   if (Tag === 'a') {

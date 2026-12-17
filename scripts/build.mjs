@@ -92,6 +92,7 @@ export const CONTRAST_CHECKS = [
   { theme: 'dark', fg: '--od-fg', bg: '--od-surface-hover', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-primary-fg', bg: '--od-canvas', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-primary-fg', bg: '--od-surface-card', minRatio: 4.5 },
+  { theme: 'dark', fg: '--od-primary-fg', bg: '--od-primary-tint', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-primary-on-solid', bg: '--od-primary-solid', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-primary-on-solid', bg: '--od-primary-solid-hover', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-canvas', bg: '--od-btn-primary-hover', minRatio: 4.5 },
@@ -142,7 +143,7 @@ function parseCustomProperties(block) {
 }
 
 export function parseTokensCss(css) {
-  const lightBlock = extractBlock(css, /:root\s*\{([\s\S]*?)\}/);
+  const lightBlock = extractBlock(css, /:root(?:\s*,\s*\[data-theme=["']light["']\])?\s*\{([\s\S]*?)\}/);
   const darkBlock = extractBlock(css, /\[data-theme=["']dark["']\]\s*,\s*\.dark\s*\{([\s\S]*?)\}/);
   return {
     light: parseCustomProperties(lightBlock),
@@ -445,7 +446,20 @@ export function build() {
 
   const metrics = assertBudgets({ aiManifest, llmsTxt, brandAgentMd });
 
-  rmSync(DIST_DIR, { recursive: true, force: true });
+  mkdirSync(DIST_DIR, { recursive: true });
+  for (const owned of [
+    'tokens.css',
+    'print.css',
+    'fonts.css',
+    'tailwind.css',
+    'components.css',
+    'ai-manifest.json',
+    'llms.txt',
+    'BRAND-AGENT.md',
+    'fonts',
+  ]) {
+    rmSync(resolve(DIST_DIR, owned), { recursive: true, force: true });
+  }
   mkdirSync(resolve(DIST_DIR, 'fonts'), { recursive: true });
 
   writeFileSync(resolve(DIST_DIR, 'tokens.css'), tokensCss);

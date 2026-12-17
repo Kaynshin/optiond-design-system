@@ -187,6 +187,27 @@ describe('Button', () => {
     expect(callOrder).toEqual(['link', 'button']);
   });
 
+  it('disables asChild links with aria-disabled, tabIndex -1, and blocked clicks', () => {
+    const childClick = vi.fn();
+    const { container } = render(
+      <Button asChild disabled>
+        <MockNextLink href="/formations" onClick={childClick}>
+          Indisponible
+        </MockNextLink>
+      </Button>,
+    );
+
+    const anchor = container.firstElementChild as HTMLAnchorElement;
+    expect(anchor.tagName).toBe('A');
+    expect(anchor.getAttribute('disabled')).toBeNull();
+    expect(anchor.getAttribute('aria-disabled')).toBe('true');
+    expect(anchor.getAttribute('tabindex')).toBe('-1');
+
+    const clicked = fireEvent.click(anchor);
+    expect(clicked).toBe(false);
+    expect(childClick).not.toHaveBeenCalled();
+  });
+
   it('throws a clear error when asChild receives a non-element child', () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
@@ -251,6 +272,11 @@ describe('Input', () => {
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(input.className).toContain('od-input');
     expect(input.className).toContain('bare-class');
+  });
+  it('preserves grammar and spelling aria-invalid tokens on Input', () => {
+    const { container } = render(<Input aria-invalid="spelling" aria-label="Texte" />);
+    const input = container.firstElementChild as HTMLInputElement;
+    expect(input.getAttribute('aria-invalid')).toBe('spelling');
   });
 });
 
@@ -370,6 +396,26 @@ describe('ThemeToggle', () => {
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  it('keeps stable aria-label, custom visible labels, and syncs multiple uncontrolled toggles', () => {
+    render(
+      <div>
+        <ThemeToggle lightLabel="Clair" darkLabel="Sombre" toggleLabel="Thème sombre" />
+        <ThemeToggle lightLabel="Clair" darkLabel="Sombre" toggleLabel="Thème sombre" />
+      </div>,
+    );
+    const buttons = screen.getAllByRole('button', { name: 'Thème sombre' });
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]?.textContent).toContain('Clair');
+    expect(buttons[1]?.textContent).toContain('Clair');
+
+    fireEvent.click(buttons[0]!);
+    expect(buttons[0]?.getAttribute('aria-pressed')).toBe('true');
+    expect(buttons[1]?.getAttribute('aria-pressed')).toBe('true');
+    expect(buttons[0]?.textContent).toContain('Sombre');
+    expect(buttons[1]?.textContent).toContain('Sombre');
+    expect(buttons[0]?.getAttribute('aria-label')).toBe('Thème sombre');
   });
 });
 

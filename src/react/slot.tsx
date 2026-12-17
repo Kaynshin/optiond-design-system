@@ -15,10 +15,12 @@ export type SlotProps = HTMLAttributes<HTMLElement> & {
   [key: string]: unknown;
 };
 
-function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null): (() => void) | void {
   if (typeof ref === 'function') {
-    ref(value);
-  } else if (ref !== null && ref !== undefined && typeof ref === 'object' && 'current' in ref) {
+    const cleanup = ref(value);
+    return typeof cleanup === 'function' ? cleanup : undefined;
+  }
+  if (ref !== null && ref !== undefined && typeof ref === 'object' && 'current' in ref) {
     (ref as { current: T | null }).current = value;
   }
 }
@@ -34,8 +36,14 @@ function mergeRefs<T>(
     return first;
   }
   return (node: T | null) => {
-    assignRef(first, node);
-    assignRef(second, node);
+    const firstCleanup = assignRef(first, node);
+    const secondCleanup = assignRef(second, node);
+    if (firstCleanup || secondCleanup) {
+      return () => {
+        firstCleanup?.();
+        secondCleanup?.();
+      };
+    }
   };
 }
 
@@ -89,10 +97,17 @@ function mergeProps(
     }
 
     if (isEventHandler(key, slotValue) && isEventHandler(key, childValue)) {
-      merged[key] = (...args: unknown[]) => {
-        childValue(...args);
-        slotValue(...args);
-      };
+      const isDisabledClick =
+        key === 'onClick' &&
+        (slotProps['aria-disabled'] === true || slotProps['aria-disabled'] === 'true');
+      merged[key] = isDisabledClick
+        ? (...args: unknown[]) => {
+            slotValue(...args);
+          }
+        : (...args: unknown[]) => {
+            childValue(...args);
+            slotValue(...args);
+          };
       continue;
     }
 

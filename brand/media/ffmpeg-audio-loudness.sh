@@ -2,21 +2,20 @@
 set -euo pipefail
 
 usage() {
-  printf 'Usage: ffmpeg-audio-loudness.sh [--dry-run] [--profile social|youtube|podcast] <input> <output>\n'
+  printf 'Usage: ffmpeg-audio-loudness.sh [--dry-run] [--profile social|youtube|podcast] [--] <input> <output>\n'
 }
 
 dry_run=0
 profile="youtube"
 positional=()
-positional_count=0
 
-while [ -n "${1-}" ]; do
+while [ "$#" -gt 0 ]; do
   case "$1" in
     --dry-run)
       dry_run=1
       ;;
     --profile)
-      if [ -z "${2-}" ]; then
+      if [ "$#" -lt 2 ] || [ -z "$2" ]; then
         printf 'error: --profile requires a value\n' >&2
         exit 1
       fi
@@ -27,6 +26,14 @@ while [ -n "${1-}" ]; do
       usage
       exit 0
       ;;
+    --)
+      shift
+      while [ "$#" -gt 0 ]; do
+        positional+=("$1")
+        shift
+      done
+      break
+      ;;
     -*)
       printf 'error: unknown option: %s\n' "$1" >&2
       usage >&2
@@ -34,7 +41,6 @@ while [ -n "${1-}" ]; do
       ;;
     *)
       positional+=("$1")
-      positional_count=$((positional_count + 1))
       ;;
   esac
   shift
@@ -56,7 +62,7 @@ case "$profile" in
     ;;
 esac
 
-if [ "$positional_count" -ne 2 ]; then
+if [ "${#positional[@]}" -ne 2 ] || [ -z "${positional[0]}" ] || [ -z "${positional[1]}" ]; then
   printf 'error: an input file and an output file are required\n' >&2
   usage >&2
   exit 1

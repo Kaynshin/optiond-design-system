@@ -69,7 +69,7 @@ Déploiement statique Coolify : build `npm ci && npm run build && npm run build:
 - `brand/templates/` : `paper-devis-opco.html` (A4 devis/OPCO) et `deck-presentation.html` (16:9 sombre), validés `od-ds lint`, `od-ds bundle` et `od-ds pdf`
 - `brand/media/` :
   - Scripts exécutables (`--dry-run` supporté) : `ffmpeg-video-16x9.sh`, `ffmpeg-video-9x16.sh`, `ffmpeg-audio-loudness.sh` (`social` `-14 LUFS`, `youtube` `-16 LUFS`, `podcast` `-19 LUFS`, `-1 dBTP`)
-  - Sous-titres : `subtitles-optiond.ass` (Geist + `#FF006E`)
+  - Sous-titres : `subtitles-optiond.ass` (16:9) et `subtitles-optiond-9x16.ass` (9:16), Geist + `#FF006E`
   - Gabarits sociaux HTML/CSS : `social-og-1200x630.html`, `social-linkedin-carousel-1080x1350.html`, `social-youtube-thumb-1280x720.html`
 
 ## Commandes & Vérification

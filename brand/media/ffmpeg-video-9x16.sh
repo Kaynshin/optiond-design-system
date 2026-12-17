@@ -2,21 +2,36 @@
 set -euo pipefail
 
 usage() {
-  printf 'Usage: ffmpeg-video-9x16.sh [--dry-run] [--subtitles <file.ass>] <input> <output>\n'
+  printf 'Usage: ffmpeg-video-9x16.sh [--dry-run] [--subtitles <file.ass>] [--] <input> <output>\n'
+}
+
+escape_filter_value() {
+  local value="$1"
+  value="${value//\\/\\\\}"
+  value="${value//:/\\:}"
+  value="${value//\'/\\\'}"
+  value="${value//=/\\=}"
+  value="${value//\\/\\\\}"
+  value="${value//\'/\\\'}"
+  value="${value//,/\\,}"
+  value="${value//;/\\;}"
+  value="${value//[/\\[}"
+  value="${value//]/\\]}"
+  value="${value// /\\ }"
+  printf '%s' "$value"
 }
 
 dry_run=0
 subtitles=""
 positional=()
-positional_count=0
 
-while [ -n "${1-}" ]; do
+while [ "$#" -gt 0 ]; do
   case "$1" in
     --dry-run)
       dry_run=1
       ;;
     --subtitles)
-      if [ -z "${2-}" ]; then
+      if [ "$#" -lt 2 ] || [ -z "$2" ]; then
         printf 'error: --subtitles requires a file path\n' >&2
         exit 1
       fi
@@ -27,6 +42,14 @@ while [ -n "${1-}" ]; do
       usage
       exit 0
       ;;
+    --)
+      shift
+      while [ "$#" -gt 0 ]; do
+        positional+=("$1")
+        shift
+      done
+      break
+      ;;
     -*)
       printf 'error: unknown option: %s\n' "$1" >&2
       usage >&2
@@ -34,13 +57,12 @@ while [ -n "${1-}" ]; do
       ;;
     *)
       positional+=("$1")
-      positional_count=$((positional_count + 1))
       ;;
   esac
   shift
 done
 
-if [ "$positional_count" -ne 2 ]; then
+if [ "${#positional[@]}" -ne 2 ] || [ -z "${positional[0]}" ] || [ -z "${positional[1]}" ]; then
   printf 'error: an input file and an output file are required\n' >&2
   usage >&2
   exit 1
@@ -51,7 +73,8 @@ output="${positional[1]}"
 
 filter="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920"
 if [ -n "$subtitles" ]; then
-  filter="${filter},ass=${subtitles}"
+  escaped_subtitles="$(escape_filter_value "$subtitles")"
+  filter="${filter},ass=${escaped_subtitles}"
 fi
 
 cmd=(

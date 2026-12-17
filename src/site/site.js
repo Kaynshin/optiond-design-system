@@ -35,10 +35,7 @@
     const isDark = theme === 'dark';
     const buttons = document.querySelectorAll('[data-site-theme-toggle]');
     for (const button of buttons) {
-      const lightLabel = button.getAttribute('data-light-label') || 'Passer en thème clair';
-      const darkLabel = button.getAttribute('data-dark-label') || 'Passer en thème sombre';
       button.setAttribute('aria-pressed', String(isDark));
-      button.setAttribute('aria-label', isDark ? lightLabel : darkLabel);
       const labelNode = button.querySelector('.od-theme-toggle-label');
       if (labelNode) {
         labelNode.textContent = isDark ? 'Dark' : 'Light';

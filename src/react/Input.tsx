@@ -49,7 +49,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       ref={ref}
       id={id}
       className={inputClasses}
-      aria-invalid={isInvalid ? true : undefined}
+      aria-invalid={isInvalid ? true : ariaInvalid}
       aria-describedby={describedBy}
       {...rest}
     />

@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="light"] {
   --od-canvas: #FFFFFF;
   --od-fg: #0A0A0A;
   --od-fg-strong: #0A0A0A;
