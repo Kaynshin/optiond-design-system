@@ -40,8 +40,16 @@ function mergeRefs<T>(
     const secondCleanup = assignRef(second, node);
     if (firstCleanup || secondCleanup) {
       return () => {
-        firstCleanup?.();
-        secondCleanup?.();
+        if (firstCleanup) {
+          firstCleanup();
+        } else {
+          assignRef(first, null);
+        }
+        if (secondCleanup) {
+          secondCleanup();
+        } else {
+          assignRef(second, null);
+        }
       };
     }
   };
