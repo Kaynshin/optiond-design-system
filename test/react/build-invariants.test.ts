@@ -92,6 +92,24 @@ describe('dist/components.css invariants', () => {
     expect(css).toContain('var(--od-brand-magenta)');
     expect(css).toContain('var(--od-primary-on-solid)');
     expect(css).toContain('outline: 2px solid var(--od-primary-fg)');
+    expect(css).toContain('.od-card-solid');
+    expect(css).toContain('.od-card-solid a');
+    expect(css).toContain('.od-card-solid .od-prose');
+    expect(css).toContain('outline-color: var(--od-primary-on-solid)');
+    expect(css).toContain('.od-prose');
+    expect(css).toContain('.od-num');
+    expect(css).toContain('.od-totals');
+    expect(css).toContain('.od-status-ok');
+    expect(css).toContain('.od-status-warn');
+    expect(css).toContain('.od-status-danger');
+    expect(css).toContain('max-width: 640px');
+  });
+
+  it('resets root font-size on deck print profile so 1rem remains 16px', () => {
+    const printCss = readFileSync(resolve(ROOT, 'dist', 'print.css'), 'utf8');
+    const deckSection = printCss.slice(printCss.indexOf(':root[data-print-profile="deck"]'));
+    expect(deckSection).toContain('font-size: 16px;');
+    expect(deckSection).toContain('line-height: var(--od-leading-body);');
   });
 });
 
@@ -131,6 +149,7 @@ describe('typed consumer TSX compilation', () => {
         const buttonProps: ButtonProps = { variant: 'accent', size: 'md' };
         const inputProps: InputProps = { size: 'sm', label: 'Nom', error: 'Requis' };
         const cardProps: CardProps = { as: 'article', variant: 'soft', padding: 'md' };
+        const solidCardProps: CardProps = { variant: 'solid', padding: 'sm' };
         const badgeProps: BadgeProps = { variant: 'solid', size: 'sm' };
         const headerProps: SectionHeaderProps = { title: 'Titre', index: '01', align: 'between' };
         const toggleProps: ThemeToggleProps = { theme: props.theme, onThemeChange: () => {} };
@@ -147,6 +166,7 @@ describe('typed consumer TSX compilation', () => {
               <Button {...buttonProps}>Valider</Button>
               <ThemeToggle {...toggleProps} />
               <Callout {...calloutProps}>Corps</Callout>
+              <Card {...solidCardProps}>Accent solide</Card>
             </Card>
             <Signature {...signatureProps} />
           </Container>

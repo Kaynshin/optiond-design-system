@@ -3,18 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Option/D — Devis de formation — Convention OPCO</title>
+  <title>Option/D — Devis de formation professionnelle OPCO</title>
   <link rel="stylesheet" href="../../dist/tokens.css">
   <link rel="stylesheet" href="../../dist/print.css">
   <link rel="stylesheet" href="../../dist/fonts.css">
   <style>
+    *,
+    *::before,
+    *::after {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
     body {
       margin: 0;
       background: var(--od-surface-soft);
       color: var(--od-fg);
       font-family: var(--od-font-sans);
-      font-size: 10.5pt;
-      line-height: 1.5;
+      font-size: var(--od-text-print);
+      line-height: var(--od-leading-print);
     }
     .od-sheet {
       width: 210mm;
@@ -28,7 +34,7 @@
       .od-sheet {
         min-height: 297mm;
         padding: 16mm 14mm;
-        border: 1px solid var(--od-hairline);
+        border: 1px solid var(--od-hairline-strong);
         box-sizing: border-box;
       }
     }
@@ -50,6 +56,7 @@
       display: block;
       width: 168px;
       height: auto;
+      color: var(--od-fg-strong);
     }
     .od-quote-ref {
       text-align: right;
@@ -71,6 +78,7 @@
       font-size: 17pt;
       font-weight: 700;
       letter-spacing: -0.03em;
+      color: var(--od-fg-strong);
       margin: 0 0 0.25rem;
     }
     .od-quote-subtitle {
@@ -93,8 +101,8 @@
       margin-bottom: 1.5rem;
     }
     .od-meta-block {
-      border: 1px solid var(--od-hairline);
-      border-radius: 0;
+      border: 1px solid var(--od-hairline-strong);
+      border-radius: var(--od-radius);
       padding: 0.75rem 1rem;
       background: var(--od-surface-card);
     }
@@ -104,17 +112,25 @@
     .od-meta-block .od-meta-name {
       font-weight: 700;
       font-size: 11pt;
+      color: var(--od-fg-strong);
     }
     .od-programme {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 1.5rem;
     }
+    .od-programme thead {
+      display: table-header-group;
+    }
+    .od-programme tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
     .od-programme th,
     .od-programme td {
       text-align: left;
       padding: 0.5rem 0.625rem;
-      border-bottom: 1px solid var(--od-hairline);
+      border-bottom: 1px solid var(--od-hairline-strong);
       vertical-align: top;
     }
     .od-programme thead th {
@@ -123,18 +139,23 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--od-fg-muted);
-      border-bottom: 1px solid var(--od-fg);
+      color: var(--od-fg-strong);
+      border-top: 1px solid var(--od-fg);
+      border-bottom: 2px solid var(--od-fg);
     }
-    .od-programme td.od-cell-amount,
-    .od-programme th.od-cell-amount {
+    .od-num {
+      font-variant-numeric: tabular-nums;
       text-align: right;
       white-space: nowrap;
     }
+    .od-programme th.od-num,
+    .od-programme td.od-num {
+      text-align: right;
+    }
     .od-callout {
-      border: 1px solid var(--od-hairline);
+      border: 1px solid var(--od-fg);
       border-left: 3px solid var(--od-primary-fg);
-      border-radius: 0;
+      border-radius: var(--od-radius);
       background: var(--od-primary-tint);
       padding: 0.875rem 1rem;
       margin-bottom: 1.5rem;
@@ -149,35 +170,62 @@
       margin: 0.25rem 0;
     }
     .od-totals {
-      width: 62mm;
+      width: 74mm;
       margin-left: auto;
       border-collapse: collapse;
+      border-top: 2px solid var(--od-fg);
       margin-bottom: 1.5rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .od-totals tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
     .od-totals td {
-      padding: 0.4rem 0.625rem;
-      border-bottom: 1px solid var(--od-hairline);
-      text-align: right;
+      padding: 0.45rem 0.625rem;
+      border-bottom: 1px solid var(--od-hairline-strong);
     }
     .od-totals td:first-child {
       text-align: left;
-      color: var(--od-fg-body);
+      color: var(--od-fg-body-strong);
     }
     .od-totals .od-total-ttc td {
+      border-top: 2px solid var(--od-fg);
       border-bottom: 2px solid var(--od-fg);
       font-weight: 700;
       font-size: 11.5pt;
+      color: var(--od-fg-strong);
+    }
+    .od-totals .od-total-acompte td {
+      border-bottom: 1px solid var(--od-fg);
+      font-weight: 600;
+      color: var(--od-fg-body-strong);
+    }
+    .od-terms {
+      border: 1px solid var(--od-hairline-strong);
+      border-radius: var(--od-radius);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      background: var(--od-surface-card);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .od-terms p {
+      margin: 0.25rem 0;
+      font-size: 9pt;
+      color: var(--od-fg-body);
     }
     .od-signature-block {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.25rem;
-      margin-top: 2rem;
+      margin-top: 1.75rem;
       break-inside: avoid;
       page-break-inside: avoid;
     }
     .od-sign-column h2 {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.5rem;
     }
     .od-sign-field {
       margin: 0.25rem 0;
@@ -186,20 +234,45 @@
     }
     .od-sign-box {
       height: 22mm;
-      border: 1px solid var(--od-hairline-strong);
-      border-radius: 0;
+      border: 1px solid var(--od-fg);
+      border-radius: var(--od-radius);
       background: var(--od-surface-card);
     }
     .od-quote-footer {
-      margin-top: 2rem;
+      margin-top: 1.75rem;
       padding-top: 0.75rem;
-      border-top: 1px solid var(--od-hairline);
+      border-top: 1px solid var(--od-hairline-strong);
       font-family: var(--od-font-mono);
       font-size: 8pt;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--od-fg-muted);
       text-align: center;
+    }
+    @media screen and (max-width: 640px) {
+      body {
+        padding: 0;
+      }
+      .od-sheet {
+        width: auto;
+        min-height: auto;
+        padding: 1.25rem;
+        border: 0;
+      }
+      .od-quote-header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .od-quote-ref {
+        text-align: left;
+      }
+      .od-meta-grid,
+      .od-signature-block {
+        grid-template-columns: 1fr;
+      }
+      .od-totals {
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -208,7 +281,7 @@
     <header class="od-quote-header">
       <svg class="od-quote-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="168" height="50" role="img" aria-label="Option/D"><text x="160" y="68" text-anchor="middle" font-family="var(--od-font-sans)" font-size="60" font-weight="700" letter-spacing="-0.04em" fill="currentColor">Option<tspan fill="var(--od-brand-magenta)">/D</tspan></text></svg>
       <p class="od-quote-ref">
-        <strong>Devis DEV-2027-014</strong>
+        <strong>Devis OPCO-2027-014</strong>
         Émis le 17 décembre 2026<br>
         Valable 30 jours
       </p>
@@ -216,22 +289,22 @@
 
     <main>
       <h1>Devis de formation professionnelle</h1>
-      <p class="od-quote-subtitle">Programme IA générative appliquée aux métiers du digital — convention de formation continue.</p>
+      <p class="od-quote-subtitle">Action de formation continue éligible au financement OPCO — programme IA générative appliquée aux métiers du digital.</p>
 
       <section class="od-meta-grid">
         <div class="od-meta-block">
-          <h2>Client</h2>
+          <h2>Client bénéficiaire</h2>
           <p class="od-meta-name">SAS Atlas Conseil</p>
           <p>18 rue de la République, 74000 Annecy</p>
-          <p>SIRET 812 345 678 00021</p>
+          <p>SIREN 812 345 678 · SIRET 812 345 678 00021</p>
           <p>contact@client-exemple.fr</p>
         </div>
         <div class="od-meta-block">
           <h2>Organisme de formation</h2>
           <p class="od-meta-name">Option/D — DAVID · DIGITAL</p>
-          <p>Formation continue pour indépendants et TPE</p>
-          <p>NDA 84 74 19872 74</p>
-          <p>Certification Qualiopi — actions de formation</p>
+          <p>Formation continue en IA appliquée, Haute-Savoie</p>
+          <p>SIREN 910 234 567 · SIRET 910 234 567 00018</p>
+          <p>NDA 84 74 00000 74 · Qualiopi (actions de formation)</p>
         </div>
       </section>
 
@@ -240,69 +313,79 @@
         <thead>
           <tr>
             <th>Réf.</th>
-            <th>Prestation</th>
-            <th>Durée</th>
+            <th>Module de formation</th>
+            <th class="od-num">Durée</th>
             <th>Modalité</th>
-            <th class="od-cell-amount">PU HT</th>
+            <th class="od-num">Total HT</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>FND-01</td>
-            <td>Fondations de l'IA générative pour les métiers du digital</td>
-            <td>14 h</td>
+            <td>Fondations de l'IA générative et cadres d'usage métier</td>
+            <td class="od-num">14 h</td>
             <td>Présentiel — Annecy</td>
-            <td class="od-cell-amount">1 400,00 €</td>
+            <td class="od-num">1 400,00 €</td>
           </tr>
           <tr>
             <td>ATE-02</td>
-            <td>Atelier agents autonomes et automatisation</td>
-            <td>7 h</td>
+            <td>Atelier conception d'assistants et automatisation des tâches</td>
+            <td class="od-num">7 h</td>
             <td>Présentiel — Annecy</td>
-            <td class="od-cell-amount">980,00 €</td>
+            <td class="od-num">980,00 €</td>
           </tr>
           <tr>
             <td>SUI-03</td>
-            <td>Suivi post-formation et mise en pratique encadrée</td>
-            <td>3 h</td>
-            <td>Distanciel</td>
-            <td class="od-cell-amount">420,00 €</td>
+            <td>Suivi post-formation et évaluation des acquis en situation</td>
+            <td class="od-num">3 h</td>
+            <td>Distanciel synchrone</td>
+            <td class="od-num">420,00 €</td>
           </tr>
         </tbody>
       </table>
 
       <aside class="od-callout">
-        <h2>Financement OPCO et Qualiopi</h2>
-        <p>Organisme certifié Qualiopi au titre des actions de formation. Le dispositif est éligible au financement partiel ou total par votre OPCO, selon prise en charge et règles en vigueur.</p>
-        <p>Modalités : dossier de prise en charge transmis avant l'ouverture de la formation, plan de financement confirmé par écrit, facturation d'acompte de 30 % à la commande puis solde à clôture de la session.</p>
+        <h2>Financement OPCO et démarche Qualiopi</h2>
+        <p>Organisme certifié Qualiopi au titre des actions de formation. Ce parcours de 24 heures fait l'objet d'une convention de formation professionnelle, d'un programme détaillé, de feuilles d'émargement et d'une attestation de réalisation conformes aux exigences OPCO.</p>
+        <p>Dossier de prise en charge transmis avant le démarrage de la session ; subrogation de paiement applicable selon accord écrit de l'OPCO.</p>
       </aside>
 
       <table class="od-totals">
         <tbody>
           <tr>
             <td>Total HT</td>
-            <td>2 800,00 €</td>
+            <td class="od-num">2 800,00 €</td>
           </tr>
           <tr>
             <td>TVA 20 %</td>
-            <td>560,00 €</td>
+            <td class="od-num">560,00 €</td>
           </tr>
           <tr class="od-total-ttc">
             <td>Total TTC</td>
-            <td>3 360,00 €</td>
+            <td class="od-num">3 360,00 €</td>
+          </tr>
+          <tr class="od-total-acompte">
+            <td>Acompte 30 % à la commande</td>
+            <td class="od-num">1 008,00 €</td>
           </tr>
         </tbody>
       </table>
 
+      <section class="od-terms">
+        <h2>Conditions de règlement et mentions légales</h2>
+        <p>Règlement : acompte de 30 % à la signature de la convention (hors subrogation totale OPCO), solde exigible à 30 jours date de facture après réalisation de l'action de formation.</p>
+        <p>Retard de paiement : tout règlement après échéance entraîne de plein droit des pénalités de retard calculées conformément à l'art. L.441-10 du Code de commerce (taux BCE majoré de 10 points) ainsi qu'une indemnité forfaitaire de recouvrement de 40 € (art. D.441-5 du Code de commerce).</p>
+      </section>
+
       <section class="od-signature-block">
         <div class="od-sign-column">
           <h2>Bon pour accord — Client</h2>
-          <p class="od-sign-field">Date et lieu</p>
+          <p class="od-sign-field">Date, lieu et cachet</p>
           <div class="od-sign-box"></div>
-          <p class="od-sign-field">Signature préalable à la prise en charge OPCO</p>
+          <p class="od-sign-field">Mention manuscrite « Bon pour accord »</p>
         </div>
         <div class="od-sign-column">
-          <h2>Bon pour accord — Représentant légal</h2>
+          <h2>Bon pour accord — Organisme</h2>
           <p class="od-sign-field">Date et lieu</p>
           <div class="od-sign-box"></div>
           <p class="od-sign-field">Option/D — DAVID · DIGITAL</p>

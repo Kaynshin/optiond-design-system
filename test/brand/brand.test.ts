@@ -130,18 +130,96 @@ describe('brand assets', () => {
     }
   });
 
-  it('declares the Option/D print profiles, inline adaptive SVG wordmark, and signature in both templates', () => {
-    const paper = readFileSync(path.join(TEMPLATES_DIR, 'paper-devis-opco.html'), 'utf8');
-    expect(paper).toContain('data-theme="light"');
-    expect(paper).toContain('data-print-profile="paper"');
-    expect(paper).toContain(SIGNATURE);
-    expect(paper).toContain('<svg class="od-quote-logo"');
-    expect(paper).toContain('fill="var(--od-brand-magenta)">/D</tspan>');
-    expect(paper).not.toContain('<img');
+  it('ships exactly the 4 expected templates and zero facture or legacy paper-devis-opco file', () => {
+    const templateFiles = readdirSync(TEMPLATES_DIR)
+      .filter((name) => name.endsWith('.html'))
+      .sort();
+    expect(templateFiles).toEqual([
+      'deck-presentation.html',
+      'devis-commercial-agents.html',
+      'devis-formation-opco.html',
+      'fiche-david.html',
+    ]);
+    for (const fileName of readdirSync(TEMPLATES_DIR)) {
+      expect(fileName.toLowerCase()).not.toContain('facture');
+      expect(fileName.toLowerCase()).not.toContain('paper-devis-opco');
+    }
+  });
+
+  it('enforces Option/D, tabular print, B&W, and legal invariants on both quote templates', () => {
+    for (const template of ['devis-formation-opco.html', 'devis-commercial-agents.html']) {
+      const html = readFileSync(path.join(TEMPLATES_DIR, template), 'utf8');
+      expect(html, template).toContain('data-theme="light"');
+      expect(html, template).toContain('data-print-profile="paper"');
+      expect(html, template).toContain(SIGNATURE);
+      expect(html, template).toContain('<svg class="od-quote-logo"');
+      expect(html, template).toContain('fill="var(--od-brand-magenta)">/D</tspan>');
+      expect(html, template).not.toContain('<img');
+      expect(html, template).not.toMatch(/fonts\.(?:googleapis|gstatic)\.com/i);
+      expect(html, template).toContain('var(--od-text-print)');
+      expect(html, template).toContain('var(--od-leading-print)');
+      expect(html, template).toContain('.od-num');
+      expect(html, template).toContain('font-variant-numeric: tabular-nums');
+      expect(html, template).toContain('.od-totals');
+      expect(html, template).toContain('print-color-adjust: exact');
+      expect(html, template).toContain('table-header-group');
+      expect(html, template).toContain('break-inside: avoid');
+      expect(html, template).toContain('640px');
+      expect(html, template).toContain('SIREN');
+      expect(html, template).toMatch(/acompte/i);
+      expect(html, template).toContain('L.441-10');
+      expect(html, template).toContain('40 €');
+      expect(html, template).toContain('Total HT');
+      expect(html, template).toContain('TVA 20 %');
+      expect(html, template).toContain('Total TTC');
+    }
+    const opco = readFileSync(path.join(TEMPLATES_DIR, 'devis-formation-opco.html'), 'utf8');
+    expect(opco).toContain('OPCO');
+    expect(opco).toContain('Qualiopi');
+    expect(opco).toContain('NDA');
+  });
+
+  it('enforces Dr House Level 2 cognitive ergonomics invariants on fiche-david.html', () => {
+    const fiche = readFileSync(path.join(TEMPLATES_DIR, 'fiche-david.html'), 'utf8');
+    expect(fiche).toContain('data-theme="light"');
+    expect(fiche).toContain('data-print-profile="paper"');
+    expect(fiche).toContain(SIGNATURE);
+    expect(fiche).toContain('fill="var(--od-brand-magenta)">/D</tspan>');
+    expect(fiche).not.toContain('<img');
+    expect(fiche).not.toMatch(/<script\b/i);
+    expect(fiche).not.toMatch(/fonts\.(?:googleapis|gstatic)\.com/i);
+    expect(fiche).toContain('var(--od-text-body)');
+    expect(fiche).toContain('var(--od-leading-body)');
+    expect(fiche).toContain('var(--od-measure)');
+    expect(fiche).toContain('640px');
+    expect(fiche).toContain('BLUF');
+    const blufMatch = fiche.match(/<p class="od-bluf-sentence">([^<]+)<\/p>/);
+    expect(blufMatch).not.toBeNull();
+    const blufSentences = (blufMatch?.[1] ?? '')
+      .trim()
+      .split(/[.!?]+/)
+      .map((part) => part.trim())
+      .filter(Boolean);
+    expect(blufSentences).toHaveLength(1);
+    const listItems = fiche.match(/<li\b/g) ?? [];
+    expect(listItems.length).toBeGreaterThan(0);
+    expect(listItems.length).toBeLessThanOrEqual(5);
+    expect(fiche).toContain('Quoi dire');
+    const anchorMatches = [...fiche.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)];
+    expect(anchorMatches).toHaveLength(1);
+    expect(anchorMatches[0]?.[1]).toMatch(/^#[a-z0-9-]+$/i);
+  });
+
+  it('declares Option/D deck profile, anti-halation dark body, responsive collapse, and signature in deck-presentation.html', () => {
     const deck = readFileSync(path.join(TEMPLATES_DIR, 'deck-presentation.html'), 'utf8');
     expect(deck).toContain('data-theme="dark"');
     expect(deck).toContain('data-print-profile="deck"');
     expect(deck).toContain(SIGNATURE);
+    expect(deck).toContain('var(--od-text-body)');
+    expect(deck).toContain('var(--od-leading-body)');
+    expect(deck).toContain('color: var(--od-fg-body)');
+    expect(deck).toContain('color: var(--od-fg-strong)');
+    expect(deck).toContain('640px');
     expect(deck.match(/<svg class="od-deck-logo"/g)).toHaveLength(3);
     expect(deck).not.toContain('<img');
     expect(deck.match(/<section class="od-slide/g)).toHaveLength(3);
@@ -151,7 +229,7 @@ describe('brand assets', () => {
     const templateFiles = readdirSync(TEMPLATES_DIR)
       .filter((name) => name.endsWith('.html'))
       .map((name) => path.join('brand', 'templates', name));
-    expect(templateFiles).toHaveLength(2);
+    expect(templateFiles).toHaveLength(4);
     const mediaFiles = readdirSync(MEDIA_DIR)
       .filter((name) => name.startsWith('social-') && name.endsWith('.html'))
       .map((name) => path.join('brand', 'media', name));
@@ -161,10 +239,15 @@ describe('brand assets', () => {
     expect(result.status, result.stderr).toBe(0);
   });
 
-  it('bundles the print templates into standalone offline HTML', () => {
+  it('bundles all 4 print templates into standalone offline HTML', () => {
     const tempDir = mkdtempSync(path.join(tmpdir(), 'od-brand-'));
     try {
-      for (const template of ['paper-devis-opco.html', 'deck-presentation.html']) {
+      for (const template of [
+        'devis-formation-opco.html',
+        'devis-commercial-agents.html',
+        'fiche-david.html',
+        'deck-presentation.html',
+      ]) {
         const outputPath = path.join(tempDir, `${template.replace(/\.html$/, '')}.bundle.html`);
         const bundle = run(process.execPath, [
           DS_CLI,

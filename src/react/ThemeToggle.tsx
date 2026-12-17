@@ -80,7 +80,7 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
     theme,
     defaultTheme = 'light',
     onThemeChange,
-    storageKey = 'od-theme',
+    storageKey = 'optiond-theme',
     lightLabel = 'Light',
     darkLabel = 'Dark',
     toggleLabel = 'Dark theme',

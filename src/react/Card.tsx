@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from 'react';
 
 export type CardElement = 'div' | 'article' | 'section';
-export type CardVariant = 'default' | 'soft' | 'interactive';
+export type CardVariant = 'default' | 'soft' | 'interactive' | 'solid';
 export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {

@@ -251,6 +251,12 @@ export function renderComponentShowcase(ds) {
             h('strong', null, 'Card interactive'),
             h('p', { className: 'site-media-card-desc' }, 'Contraste de bordure renforcé au survol et focus.'),
           ),
+          h(
+            ds.Card,
+            { as: 'article', variant: 'solid', padding: 'md' },
+            h('strong', null, 'Card solid'),
+            h('p', { className: 'site-media-card-desc' }, 'Surface pleine #D60057 avec texte #FFFFFF conforme WCAG AA.'),
+          ),
         ),
       ),
     },
@@ -302,7 +308,7 @@ export function renderComponentShowcase(ds) {
           h(
             'p',
             { className: 'site-media-card-desc' },
-            'Synchronise data-theme, .dark et localStorage (od-theme).',
+            'Synchronise data-theme, .dark et localStorage (optiond-theme).',
           ),
         ),
       ),

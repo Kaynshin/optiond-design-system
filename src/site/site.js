@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = 'od-theme';
+  const STORAGE_KEY = 'optiond-theme';
   const SUN_ICON =
     '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"></circle><path d="M8 1.5V3.25M8 12.75V14.5M1.5 8H3.25M12.75 8H14.5M3.4 3.4L4.65 4.65M11.35 11.35L12.6 12.6M12.6 3.4L11.35 4.65M4.65 11.35L3.4 12.6"></path></svg>';
   const MOON_ICON =

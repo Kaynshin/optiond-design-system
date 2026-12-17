@@ -15,15 +15,15 @@ body {
   margin: 0;
   min-height: 100vh;
   background-color: var(--od-canvas);
-  color: var(--od-fg);
+  color: var(--od-fg-body);
   font-family: var(--od-font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.55;
+  font-size: var(--od-text-body);
+  line-height: var(--od-leading-body);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: var(--od-brand-magenta);
+  background-color: var(--od-primary-solid);
   color: var(--od-primary-on-solid);
 }
 
@@ -164,7 +164,7 @@ pre {
 
 .site-hero-lead {
   margin: 0 0 2rem;
-  max-width: 66ch;
+  max-width: var(--od-measure);
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--od-fg-body);
@@ -640,8 +640,14 @@ pre {
 
 .site-media-card-desc {
   margin: 0.375rem 0 0;
-  font-size: 0.875rem;
+  font-size: var(--od-text-body);
+  line-height: var(--od-leading-body);
+  max-width: var(--od-measure);
   color: var(--od-fg-body);
+}
+
+.od-card-solid .site-media-card-desc {
+  color: var(--od-primary-on-solid);
 }
 
 .site-media-card-actions {
@@ -803,6 +809,21 @@ pre {
   .site-comp-grid,
   .site-type-grid,
   .site-media-grid,
+  .site-ai-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-specs,
+  .site-swatch-grid,
+  .site-contrast-grid,
+  .site-type-grid,
+  .site-comp-grid,
+  .site-preview-grid,
+  .site-media-grid,
+  .site-logo-grid,
+  .site-preset-list,
   .site-ai-grid {
     grid-template-columns: 1fr;
   }

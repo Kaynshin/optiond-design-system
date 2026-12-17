@@ -139,7 +139,7 @@ describe('static showcase site generator', () => {
     const woff2Files = readdirSync(path.join(SITE_DIR, 'assets', 'fonts')).filter((name) =>
       name.endsWith('.woff2'),
     );
-    expect(woff2Files.length).toBeGreaterThanOrEqual(11);
+    expect(woff2Files.sort()).toEqual(['geist-latin.woff2', 'geist-mono-latin.woff2']);
 
     const logoFiles = readdirSync(path.join(SITE_DIR, 'logos')).filter((name) =>
       name.endsWith('.svg'),
@@ -156,7 +156,9 @@ describe('static showcase site generator', () => {
     );
     expect(templateFiles.sort()).toEqual([
       'deck-presentation.html',
-      'paper-devis-opco.html',
+      'devis-commercial-agents.html',
+      'devis-formation-opco.html',
+      'fiche-david.html',
     ]);
 
     const mediaFiles = readdirSync(path.join(SITE_DIR, 'media'));
@@ -202,6 +204,7 @@ describe('static showcase site generator', () => {
   it('contains zero external HTTP/HTTPS asset references in site/index.html', () => {
     const html = readFileSync(path.join(SITE_DIR, 'index.html'), 'utf8');
     expect(html).not.toMatch(/fonts\.googleapis\.com/i);
+    expect(html).not.toMatch(/fonts\.gstatic\.com/i);
     expect(html).not.toMatch(/<(?:link|script|img)\b[^>]*(?:href|src)\s*=\s*["'](?:https?:)?\/\//i);
     expect(html).not.toMatch(/\b(?:href|src)\s*=\s*["']https?:\/\//i);
   });
@@ -221,6 +224,8 @@ describe('static showcase site generator', () => {
 
     expect(html).toContain('class="od-hint"');
     expect(html).toContain('class="od-error"');
+    expect(html).toContain('od-card-solid');
+    expect(html).toContain('optiond-theme');
     expect(html).toMatch(/<a[^>]*class="[^"]*\bod-btn\b[^"]*"[^>]*>/);
     expect(html).toContain(SIGNATURE);
     expect(html).not.toMatch(FORBIDDEN_SIGNATURE_PATTERN);
@@ -262,7 +267,7 @@ describe('static showcase site generator', () => {
         .map((name) => path.join(SITE_DIR, 'media', name)),
     ];
 
-    expect(htmlFiles).toHaveLength(5);
+    expect(htmlFiles).toHaveLength(7);
 
     for (const filePath of htmlFiles) {
       const content = readFileSync(filePath, 'utf8');
@@ -318,14 +323,14 @@ describe('static showcase site generator', () => {
     toggle?.click();
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(window.localStorage.getItem('od-theme')).toBe('dark');
+    expect(window.localStorage.getItem('optiond-theme')).toBe('dark');
     expect(toggle?.getAttribute('aria-pressed')).toBe('true');
     expect(toggle?.querySelector('.od-theme-toggle-label')?.textContent).toBe('Dark');
 
     toggle?.click();
     expect(document.documentElement.dataset.theme).toBe('light');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(window.localStorage.getItem('od-theme')).toBe('light');
+    expect(window.localStorage.getItem('optiond-theme')).toBe('light');
 
     copyButton?.click();
     await new Promise((resolve) => setTimeout(resolve, 0));

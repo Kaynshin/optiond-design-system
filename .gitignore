@@ -6,3 +6,4 @@ tools/ds-cli/node_modules/
 *.log
 coverage/
 tmp/
+.claude/

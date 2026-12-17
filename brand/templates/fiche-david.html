@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-print-profile="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Option/D — Fiche synthèse Niveau 2</title>
+  <link rel="stylesheet" href="../../dist/tokens.css">
+  <link rel="stylesheet" href="../../dist/print.css">
+  <link rel="stylesheet" href="../../dist/fonts.css">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body {
+      margin: 0;
+      background: var(--od-canvas);
+      color: var(--od-fg-body);
+      font-family: var(--od-font-sans);
+      font-size: var(--od-text-body);
+      line-height: var(--od-leading-body);
+    }
+    .od-fiche {
+      max-width: var(--od-measure);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      background: var(--od-canvas);
+    }
+    .od-fiche-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 2px solid var(--od-fg);
+    }
+    .od-fiche-logo {
+      display: block;
+      width: 140px;
+      height: auto;
+      color: var(--od-fg-strong);
+    }
+    .od-fiche-kicker {
+      margin: 0;
+      text-align: right;
+      font-family: var(--od-font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--od-fg-muted);
+    }
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--od-fg-strong);
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-family: var(--od-font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--od-fg-muted);
+    }
+    .od-bluf {
+      padding: 1.125rem 1.25rem;
+      margin-bottom: 1.75rem;
+      border: 1px solid var(--od-fg);
+      border-left: 3px solid var(--od-primary-fg);
+      border-radius: var(--od-radius);
+      background: var(--od-primary-tint);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .od-bluf h2 {
+      color: var(--od-primary-fg);
+      margin-bottom: 0.5rem;
+    }
+    .od-bluf-sentence {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--od-fg-strong);
+    }
+    .od-points-section {
+      margin-bottom: 1.75rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .od-points {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .od-points li {
+      margin-bottom: 0.5rem;
+    }
+    .od-points li:last-child {
+      margin-bottom: 0;
+    }
+    .od-quoi-dire {
+      padding: 1.125rem 1.25rem;
+      margin-bottom: 1.75rem;
+      border: 1px solid var(--od-hairline-strong);
+      border-left: 3px solid var(--od-fg);
+      border-radius: var(--od-radius);
+      background: var(--od-surface-soft);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .od-quoi-dire h2 {
+      color: var(--od-fg-strong);
+    }
+    .od-quoi-dire p {
+      margin: 0;
+      color: var(--od-fg-body-strong);
+    }
+    .od-doc-cta {
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--od-hairline-strong);
+      border-radius: var(--od-radius);
+      background: var(--od-surface-card);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .od-doc-link {
+      display: inline-block;
+      font-weight: 600;
+      color: var(--od-primary-fg);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .od-doc-complete {
+      padding-top: 1.5rem;
+      margin-bottom: 2rem;
+      border-top: 1px solid var(--od-hairline);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .od-doc-complete p {
+      margin: 0;
+      color: var(--od-fg-muted);
+    }
+    .od-fiche-footer {
+      padding-top: 1rem;
+      border-top: 1px solid var(--od-hairline-strong);
+      font-family: var(--od-font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--od-fg-muted);
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .od-fiche {
+        padding: 1.5rem 1rem;
+      }
+      .od-fiche-header {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .od-fiche-kicker {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="od-fiche">
+    <header class="od-fiche-header">
+      <svg class="od-fiche-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" width="140" height="42" role="img" aria-label="Option/D"><text x="160" y="68" text-anchor="middle" font-family="var(--od-font-sans)" font-size="60" font-weight="700" letter-spacing="-0.04em" fill="currentColor">Option<tspan fill="var(--od-brand-magenta)">/D</tspan></text></svg>
+      <p class="od-fiche-kicker">Gabarit Niveau 2 · Fiche synthèse</p>
+    </header>
+
+    <main>
+      <h1>Décision cadrée en une page</h1>
+
+      <section class="od-bluf" aria-label="Conclusion BLUF">
+        <h2>Conclusion BLUF</h2>
+        <p class="od-bluf-sentence">Validez le périmètre de la semaine dès aujourd'hui afin de lancer la production sans étape superflue.</p>
+      </section>
+
+      <section class="od-points-section" aria-label="Points essentiels">
+        <h2>Points essentiels</h2>
+        <ul class="od-points">
+          <li>Objectif unique : livrer une version vérifiable et prête à être relue.</li>
+          <li>Format lisible : corps 16 px, interligne 1,55 et largeur plafonnée à 65 caractères.</li>
+          <li>Charge cognitive réduite : une colonne claire, zéro surcharge visuelle.</li>
+          <li>Décision attendue : feu vert sur le périmètre et la date cible.</li>
+          <li>Risque principal : ajouter des options hors périmètre avant la mise en ligne.</li>
+        </ul>
+      </section>
+
+      <section class="od-quoi-dire" aria-label="Quoi dire">
+        <h2>Quoi dire</h2>
+        <p>« On verrouille ce périmètre réduit, on livre la version vérifiée jeudi, et on repousse toute demande supplémentaire au lot suivant. »</p>
+      </section>
+
+      <section class="od-doc-cta" aria-label="Documentation complète">
+        <h2>Documentation complète</h2>
+        <a class="od-doc-link" href="#doc-complete">Consulter la documentation complète de référence</a>
+      </section>
+
+      <section id="doc-complete" class="od-doc-complete">
+        <h2>Référence détaillée</h2>
+        <p>Ce bloc accueille l'annexe ou la référence locale associée au dossier complet, sans multiplier les liens ni disperser l'attention.</p>
+      </section>
+    </main>
+
+    <footer class="od-fiche-footer">— DAVID · DIGITAL —</footer>
+  </div>
+</body>
+</html>
