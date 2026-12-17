@@ -1,7 +1,7 @@
 {
   "name": "@optiond/ds",
   "version": "1.0.0-dev.0",
-  "description": "Option/D design system (Editorial — bis 2027): CSS tokens, Tailwind v4 preset, print profiles, offline fonts, and AI brand manifests.",
+  "description": "Option/D design system (Editorial — bis 2027): CSS tokens, Tailwind v4 preset, React components, print profiles, offline fonts, and AI brand manifests.",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -17,18 +17,46 @@
   "files": [
     "dist"
   ],
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./tailwind.css": "./dist/tailwind.css",
     "./print.css": "./dist/print.css",
     "./fonts.css": "./dist/fonts.css",
     "./fonts/*": "./dist/fonts/*",
+    "./components.css": "./dist/components.css",
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js"
+    },
     "./ai-manifest.json": "./dist/ai-manifest.json",
     "./llms.txt": "./dist/llms.txt",
     "./BRAND-AGENT.md": "./dist/BRAND-AGENT.md"
   },
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build:tokens": "node scripts/build.mjs",
+    "build:react": "tsc -p tsconfig.build.json",
+    "build:site": "node scripts/build-site.mjs",
+    "build": "npm run build:tokens && npm run build:react",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   },
   "homepage": "https://github.com/Kaynshin/optiond-design-system#readme",
   "bugs": {
