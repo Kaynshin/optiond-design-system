@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, realpath, stat } from 'node:fs/promises';
+import { mkdir, readFile, realpath, rm, stat } from 'node:fs/promises';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -41,29 +41,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 function computeServeRoot(inputDir, repoRoot) {
   const resolvedInputDir = path.resolve(inputDir);
   const resolvedRepoRoot = path.resolve(repoRoot);
-  const inputRoot = path.parse(resolvedInputDir).root;
-  const repoRootPrefix = path.parse(resolvedRepoRoot).root;
-
-  if (inputRoot !== repoRootPrefix) {
-    return resolvedInputDir;
-  }
-
-  const inputParts = resolvedInputDir.slice(inputRoot.length).split(path.sep).filter(Boolean);
-  const repoParts = resolvedRepoRoot.slice(repoRootPrefix.length).split(path.sep).filter(Boolean);
-  const shared = [];
-
-  for (let i = 0; i < Math.min(inputParts.length, repoParts.length); i += 1) {
-    if (inputParts[i] !== repoParts[i]) {
-      break;
-    }
-    shared.push(inputParts[i]);
-  }
-
-  if (shared.length === 0) {
-    return resolvedInputDir;
-  }
-
-  return path.join(inputRoot, ...shared);
+  return isWithinRoot(resolvedInputDir, resolvedRepoRoot) ? resolvedRepoRoot : resolvedInputDir;
 }
 
 function isWithinRoot(candidatePath, rootPath) {
@@ -249,9 +227,14 @@ export async function renderPdf({ inputPath, outputPath, profile = 'paper' }) {
 
     await page.evaluate((activeProfile) => {
       document.documentElement.setAttribute('data-print-profile', activeProfile);
+      if (activeProfile === 'paper') {
+        document.documentElement.classList.remove('od-print-deck');
+        document.body?.classList.remove('od-print-deck');
+      }
     }, profile);
 
     await page.emulateMedia({ media: 'print' });
+    await page.evaluate(() => document.fonts.ready);
     assertNoBlockedRequests(blockedRequests);
 
     await mkdir(path.dirname(resolvedOutput), { recursive: true });
@@ -259,6 +242,11 @@ export async function renderPdf({ inputPath, outputPath, profile = 'paper' }) {
       path: resolvedOutput,
       ...PROFILE_PDF_OPTIONS[profile],
     });
+
+    if (blockedRequests.length > 0) {
+      await rm(resolvedOutput, { force: true });
+      assertNoBlockedRequests(blockedRequests);
+    }
 
     return { inputPath: resolvedInput, outputPath: resolvedOutput, profile };
   } finally {

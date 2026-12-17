@@ -247,7 +247,8 @@ export function runContrastChecks(parsedTokens, checks = CONTRAST_CHECKS) {
     const canvasValue = resolveTokenValue('--od-canvas', themeTokens, parsedTokens.light);
     const fgValue = resolveTokenValue(check.fg, themeTokens, parsedTokens.light);
     const bgValue = resolveTokenValue(check.bg, themeTokens, parsedTokens.light);
-    const ratio = Number(contrastRatio(fgValue, bgValue, canvasValue).toFixed(2));
+    const rawRatio = contrastRatio(fgValue, bgValue, canvasValue);
+    const ratio = Number(rawRatio.toFixed(2));
     const entry = {
       theme: check.theme,
       fg: check.fg,
@@ -256,7 +257,7 @@ export function runContrastChecks(parsedTokens, checks = CONTRAST_CHECKS) {
       bgValue,
       ratio,
       minRatio: check.minRatio,
-      pass: ratio >= check.minRatio,
+      pass: rawRatio >= check.minRatio,
     };
     results.push(entry);
     if (!entry.pass) {

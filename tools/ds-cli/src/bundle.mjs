@@ -17,6 +17,8 @@ const CSS_URL_PATTERN = /url\(\s*(?:"([^"]+)"|'([^']+)'|([^)\s'"]+))\s*\)/gi;
 const STYLE_TAG_PATTERN = /<style\b([^>]*)>([\s\S]*?)<\/style>/gi;
 const LINK_TAG_PATTERN = /<link\b([^>]*?)\/?>/gi;
 const IMG_TAG_PATTERN = /<img\b([^>]*?)\/?>/gi;
+const INLINE_STYLE_ATTR_PATTERN = /\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
+const MEDIA_TAG_PATTERN = /<(iframe|source|video|audio|object|embed|image|use|feimage)\b([^>]*?)\/?>/gi;
 const ATTRIBUTE_PATTERN = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
 
 const RESPONSIVE_BASE_STYLE =
@@ -189,6 +191,51 @@ function inlineSvgElement(svgSource, imgAttrs) {
   return `<svg${serialized ? ` ${serialized}` : ''}>${svgInner}</svg>`;
 }
 
+function assertNoExternalSrcset(srcsetValue, context) {
+  for (const entry of srcsetValue.split(',')) {
+    const candidate = entry.trim().split(/\s+/)[0];
+    if (candidate) {
+      assertNotExternal(candidate, context);
+    }
+  }
+}
+
+function assertNoExternalMediaTags(markup) {
+  for (const match of markup.matchAll(MEDIA_TAG_PATTERN)) {
+    const tagName = match[1].toLowerCase();
+    const attrs = parseAttributes(match[2]);
+    for (const attrName of ['src', 'data', 'poster', 'href', 'xlink:href']) {
+      const attr = getAttribute(attrs, attrName);
+      if (attr && attr.value && !isSkippableUrl(attr.value)) {
+        assertNotExternal(attr.value, `<${tagName} ${attrName}>`);
+      }
+    }
+    const srcsetAttr = getAttribute(attrs, 'srcset');
+    if (srcsetAttr && srcsetAttr.value) {
+      assertNoExternalSrcset(srcsetAttr.value, `<${tagName} srcset>`);
+    }
+  }
+}
+
+async function sanitizeAndInlineSvg(svgSource, svgDir, imgAttrs) {
+  if (/<script\b/i.test(svgSource)) {
+    throw new Error('Script tags are forbidden in standalone HTML bundles');
+  }
+  let processed = svgSource;
+  processed = await replaceAsync(processed, STYLE_TAG_PATTERN, async (match) => {
+    const inlined = await inlineCss(match[2], svgDir, new Set());
+    return `<style${match[1]}>${inlined}</style>`;
+  });
+  processed = await replaceAsync(processed, INLINE_STYLE_ATTR_PATTERN, async (match) => {
+    const quote = match[1] !== undefined ? '"' : "'";
+    const rawStyle = match[1] ?? match[2] ?? '';
+    const inlined = await inlineCss(rawStyle, svgDir, new Set());
+    return `style=${quote}${inlined}${quote}`;
+  });
+  assertNoExternalMediaTags(processed);
+  return inlineSvgElement(processed, imgAttrs);
+}
+
 function ensureResponsiveBaseStyle(html) {
   if (html.includes('data-od-bundle-base')) {
     return html;
@@ -216,11 +263,22 @@ export async function bundleHtml({ inputPath, outputPath }) {
 
   let html = await readFile(resolvedInput, 'utf8');
 
+  if (/<script\b/i.test(html)) {
+    throw new Error('Script tags are forbidden in standalone HTML bundles');
+  }
+
   html = await replaceAsync(html, STYLE_TAG_PATTERN, async (match) => {
     const styleAttrs = match[1];
     const cssBody = match[2];
     const inlinedCss = await inlineCss(cssBody, htmlDir, new Set());
     return `<style${styleAttrs}>${inlinedCss}</style>`;
+  });
+
+  html = await replaceAsync(html, INLINE_STYLE_ATTR_PATTERN, async (match) => {
+    const quote = match[1] !== undefined ? '"' : "'";
+    const rawStyle = match[1] ?? match[2] ?? '';
+    const inlinedStyle = await inlineCss(rawStyle, htmlDir, new Set());
+    return `style=${quote}${inlinedStyle}${quote}`;
   });
 
   html = await replaceAsync(html, LINK_TAG_PATTERN, async (match) => {
@@ -251,6 +309,10 @@ export async function bundleHtml({ inputPath, outputPath }) {
 
   html = await replaceAsync(html, IMG_TAG_PATTERN, async (match) => {
     const attrs = parseAttributes(match[1]);
+    const srcsetAttr = getAttribute(attrs, 'srcset');
+    if (srcsetAttr && srcsetAttr.value) {
+      assertNoExternalSrcset(srcsetAttr.value, '<img srcset>');
+    }
     const srcAttr = getAttribute(attrs, 'src');
     if (!srcAttr || !srcAttr.value || isSkippableUrl(srcAttr.value)) {
       return match[0];
@@ -263,7 +325,7 @@ export async function bundleHtml({ inputPath, outputPath }) {
 
     if (ext === '.svg') {
       const svgSource = await readFile(imgPath, 'utf8');
-      const inlineSvg = inlineSvgElement(svgSource, attrs);
+      const inlineSvg = await sanitizeAndInlineSvg(svgSource, path.dirname(imgPath), attrs);
       if (inlineSvg) {
         return inlineSvg;
       }
@@ -274,6 +336,12 @@ export async function bundleHtml({ inputPath, outputPath }) {
     srcAttr.hasValue = true;
     return `<img ${serializeAttributes(attrs)}>`;
   });
+
+  assertNoExternalMediaTags(html);
+
+  if (/<script\b/i.test(html)) {
+    throw new Error('Script tags are forbidden in standalone HTML bundles');
+  }
 
   html = ensureResponsiveBaseStyle(html);
 

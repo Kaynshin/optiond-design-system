@@ -11,7 +11,7 @@
     body {
       margin: 0;
       padding: 2rem;
-      background: var(--od-bg);
+      background: var(--od-canvas);
       color: var(--od-fg);
       font-family: var(--od-font-sans);
     }
@@ -19,7 +19,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--od-border);
+      border-bottom: 1px solid var(--od-hairline);
       padding-bottom: 1rem;
       margin-bottom: 1.5rem;
     }
@@ -32,9 +32,9 @@
       color: var(--od-accent);
     }
     .od-card {
-      background: var(--od-surface);
-      border: 1px solid var(--od-border);
-      border-radius: var(--od-radius-md);
+      background: var(--od-surface-card);
+      border: 1px solid var(--od-hairline);
+      border-radius: var(--od-radius);
       padding: 1rem 1.25rem;
       margin-bottom: 1.5rem;
     }
@@ -46,20 +46,20 @@
     th, td {
       text-align: left;
       padding: 0.625rem 0.75rem;
-      border-bottom: 1px solid var(--od-border);
+      border-bottom: 1px solid var(--od-hairline);
     }
     th {
       font-family: var(--od-font-mono);
       font-size: 0.75rem;
       text-transform: uppercase;
-      color: var(--od-muted);
+      color: var(--od-fg-muted);
     }
     .od-signature {
       margin-top: 2rem;
       font-family: var(--od-font-mono);
       font-size: 0.75rem;
       letter-spacing: 0.08em;
-      color: var(--od-muted);
+      color: var(--od-fg-muted);
     }
   </style>
 </head>
