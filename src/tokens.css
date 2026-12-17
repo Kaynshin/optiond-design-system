@@ -20,6 +20,9 @@
   --od-primary-solid-hover: #B00048;
   --od-primary-on-solid: #FFFFFF;
   --od-primary-tint: #FFF5F9;
+  --od-status-ok: #15803D;
+  --od-status-warn: #B45309;
+  --od-status-danger: #B91C1C;
   --od-btn-primary-hover: #2A2A2A;
   --od-row-alt: #FAFAFA;
   --od-swiss-grid: #F4F4F4;
@@ -30,6 +33,11 @@
   --od-radius: 0px;
   --od-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --od-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --od-text-body: 1rem;
+  --od-leading-body: 1.55;
+  --od-text-print: 10.5pt;
+  --od-leading-print: 1.45;
+  --od-measure: 65ch;
   --od-font-sans: var(--font-geist-sans, 'Geist', Inter, system-ui, sans-serif);
   --od-font-mono: var(--font-geist-mono, 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace);
   color-scheme: light;
@@ -40,8 +48,8 @@
   --od-canvas: #0A0A0A;
   --od-fg: #FFFFFF;
   --od-fg-strong: #FFFFFF;
-  --od-fg-body: #CCCCCC;
-  --od-fg-body-strong: #E6E6E6;
+  --od-fg-body: #E4E4E7;
+  --od-fg-body-strong: #E4E4E7;
   --od-fg-muted: #A0A0A0;
   --od-hairline: #2E2E2E;
   --od-hairline-strong: #454545;
@@ -54,7 +62,11 @@
   --od-primary-fg: #FF1A7C;
   --od-primary-solid: #D60057;
   --od-primary-solid-hover: #B00048;
+  --od-primary-on-solid: #FFFFFF;
   --od-primary-tint: rgba(255, 26, 124, 0.14);
+  --od-status-ok: #4ADE80;
+  --od-status-warn: #FBBF24;
+  --od-status-danger: #F87171;
   --od-btn-primary-hover: #E2E2E2;
   --od-row-alt: #191919;
   --od-swiss-grid: #171717;

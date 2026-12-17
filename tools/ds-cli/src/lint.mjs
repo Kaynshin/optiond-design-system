@@ -4,7 +4,7 @@ const TOKEN_FILE_PATTERN = /(?:^|[\\/])(?:[^\\/]*\.)?tokens\.css$/i;
 const HEX_COLOR_PATTERN = /(?<![0-9A-Za-z_&-])#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})(?![0-9A-Za-z_-])/g;
 const HREF_FRAGMENT_PREFIX = /(?:^|[\s<])(?:xlink:)?href\s*=\s*(?:"[^"]*|'[^']*)$/i;
 const URL_FRAGMENT_PREFIX = /url\(\s*(?:"[^"]*|'[^']*|[^)'"\s]*)$/i;
-const GOOGLE_FONTS_PATTERN = /fonts\.googleapis\.com/gi;
+const GOOGLE_FONTS_PATTERN = /fonts\.(?:googleapis|gstatic)\.com/gi;
 const FORBIDDEN_SIGNATURE_PATTERN = /\bdavid\s*[·•|\-]\s*(?:design(?:\s*[·•|\-]\s*digital)?|digital\s*[·•|\-]\s*design)\b/gi;
 
 function isTokenFile(filePath) {

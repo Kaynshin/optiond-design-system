@@ -294,6 +294,20 @@ describe('Card', () => {
     expect(card?.className).toContain('od-card-pad-lg');
     expect(card?.textContent).toBe('Contenu éditorial');
   });
+
+  it('supports solid variant with od-card-solid class', () => {
+    const { container } = render(
+      <Card variant="solid" padding="sm">
+        Mise en avant AA
+      </Card>,
+    );
+    const card = container.firstElementChild;
+    expect(card?.tagName).toBe('DIV');
+    expect(card?.className).toContain('od-card');
+    expect(card?.className).toContain('od-card-solid');
+    expect(card?.className).toContain('od-card-pad-sm');
+    expect(card?.textContent).toBe('Mise en avant AA');
+  });
 });
 
 describe('Badge', () => {
@@ -352,13 +366,13 @@ describe('ThemeToggle', () => {
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(window.localStorage.getItem('od-theme')).toBe('dark');
+    expect(window.localStorage.getItem('optiond-theme')).toBe('dark');
 
     fireEvent.click(button);
     expect(button.getAttribute('aria-pressed')).toBe('false');
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
-    expect(window.localStorage.getItem('od-theme')).toBe('light');
+    expect(window.localStorage.getItem('optiond-theme')).toBe('light');
   });
 
   it('respects defaultTheme="dark" when storage and document theme are unset', () => {
