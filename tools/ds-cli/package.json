@@ -1,0 +1,12 @@
+{
+  "name": "@optiond/ds-cli",
+  "version": "1.0.0-dev.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "od-ds": "./bin/od-ds.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.0"
+  }
+}
