@@ -217,6 +217,11 @@ function assertNoExternalMediaTags(markup) {
   }
 }
 
+function formatInlineStyleAttr(styleValue, quote) {
+  const escaped = quote === '"' ? styleValue.replace(/"/g, '&quot;') : styleValue.replace(/'/g, '&#39;');
+  return `style=${quote}${escaped}${quote}`;
+}
+
 async function sanitizeAndInlineSvg(svgSource, svgDir, imgAttrs) {
   if (/<script\b/i.test(svgSource)) {
     throw new Error('Script tags are forbidden in standalone HTML bundles');
@@ -230,7 +235,7 @@ async function sanitizeAndInlineSvg(svgSource, svgDir, imgAttrs) {
     const quote = match[1] !== undefined ? '"' : "'";
     const rawStyle = match[1] ?? match[2] ?? '';
     const inlined = await inlineCss(rawStyle, svgDir, new Set());
-    return `style=${quote}${inlined}${quote}`;
+    return formatInlineStyleAttr(inlined, quote);
   });
   assertNoExternalMediaTags(processed);
   return inlineSvgElement(processed, imgAttrs);
@@ -278,7 +283,7 @@ export async function bundleHtml({ inputPath, outputPath }) {
     const quote = match[1] !== undefined ? '"' : "'";
     const rawStyle = match[1] ?? match[2] ?? '';
     const inlinedStyle = await inlineCss(rawStyle, htmlDir, new Set());
-    return `style=${quote}${inlinedStyle}${quote}`;
+    return formatInlineStyleAttr(inlinedStyle, quote);
   });
 
   html = await replaceAsync(html, LINK_TAG_PATTERN, async (match) => {
