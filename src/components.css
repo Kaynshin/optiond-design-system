@@ -263,6 +263,21 @@
     border-color: var(--od-primary-solid);
   }
 
+  .od-card-solid a,
+  .od-card-solid .od-prose,
+  .od-card-solid .od-signature,
+  .od-card-solid .od-hint,
+  .od-card-solid .od-section-header-title,
+  .od-card-solid .od-section-header-description,
+  .od-card-solid .od-section-header-eyebrow,
+  .od-card-solid .od-section-header-index {
+    color: var(--od-primary-on-solid);
+  }
+
+  .od-card-solid :focus-visible {
+    outline-color: var(--od-primary-on-solid);
+  }
+
   .od-card-pad-none {
     padding: 0;
   }

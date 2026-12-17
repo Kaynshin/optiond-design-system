@@ -93,6 +93,9 @@ describe('dist/components.css invariants', () => {
     expect(css).toContain('var(--od-primary-on-solid)');
     expect(css).toContain('outline: 2px solid var(--od-primary-fg)');
     expect(css).toContain('.od-card-solid');
+    expect(css).toContain('.od-card-solid a');
+    expect(css).toContain('.od-card-solid .od-prose');
+    expect(css).toContain('outline-color: var(--od-primary-on-solid)');
     expect(css).toContain('.od-prose');
     expect(css).toContain('.od-num');
     expect(css).toContain('.od-totals');
@@ -100,6 +103,13 @@ describe('dist/components.css invariants', () => {
     expect(css).toContain('.od-status-warn');
     expect(css).toContain('.od-status-danger');
     expect(css).toContain('max-width: 640px');
+  });
+
+  it('resets root font-size on deck print profile so 1rem remains 16px', () => {
+    const printCss = readFileSync(resolve(ROOT, 'dist', 'print.css'), 'utf8');
+    const deckSection = printCss.slice(printCss.indexOf(':root[data-print-profile="deck"]'));
+    expect(deckSection).toContain('font-size: 16px;');
+    expect(deckSection).toContain('line-height: var(--od-leading-body);');
   });
 });
 

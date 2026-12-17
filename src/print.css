@@ -74,6 +74,8 @@
     --od-row-alt: #191919;
     background: #0A0A0A;
     color: #FFFFFF;
+    font-size: 16px;
+    line-height: var(--od-leading-body);
     color-scheme: dark;
     margin: 0;
   }
@@ -82,7 +84,7 @@
   .od-print-deck body {
     margin: 0;
     background: #0A0A0A;
-    color: #FFFFFF;
+    color: var(--od-fg-body);
   }
 
   .od-slide {
