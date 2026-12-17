@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Option/D — Miniature YouTube 1280x720</title>
+  <link rel="stylesheet" href="../../dist/tokens.css">
+  <link rel="stylesheet" href="../../dist/fonts.css">
+  <style>
+    body {
+      margin: 0;
+      background: var(--od-surface-soft);
+      color: var(--od-fg);
+      font-family: var(--od-font-sans);
+    }
+    .od-thumb {
+      width: 1280px;
+      height: 720px;
+      box-sizing: border-box;
+      margin: 40px auto;
+      padding: 64px;
+      background: var(--od-canvas);
+      border: 1px solid var(--od-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .od-thumb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .od-thumb-logo {
+      display: block;
+      width: 200px;
+      height: auto;
+    }
+    .od-thumb-badge {
+      font-family: var(--od-font-mono);
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--od-fg-muted);
+      border: 1px solid var(--od-hairline);
+      border-radius: 0;
+      padding: 8px 16px;
+    }
+    h1 {
+      font-size: 108px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin: 0;
+      max-width: 12ch;
+      color: var(--od-fg);
+    }
+    .od-thumb-accent {
+      color: var(--od-primary-fg);
+    }
+    .od-thumb-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--od-hairline);
+      padding-top: 24px;
+      font-family: var(--od-font-mono);
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--od-fg-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="od-thumb">
+    <div class="od-thumb-header">
+      <img class="od-thumb-logo" src="../logos/optiond-logo-adaptive.svg" alt="Option/D" width="200" height="60">
+      <span class="od-thumb-badge">Épisode 07</span>
+    </div>
+    <h1>Stop aux <span class="od-thumb-accent">mauvaises</span> slides</h1>
+    <div class="od-thumb-footer">
+      <span>Design system Option/D</span>
+      <span>— DAVID · DIGITAL —</span>
+    </div>
+  </div>
+</body>
+</html>

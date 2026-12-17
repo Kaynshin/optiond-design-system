@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Option/D — Carrousel LinkedIn 1080x1350</title>
+  <link rel="stylesheet" href="../../dist/tokens.css">
+  <link rel="stylesheet" href="../../dist/fonts.css">
+  <style>
+    body {
+      margin: 0;
+      background: var(--od-surface-soft);
+      color: var(--od-fg);
+      font-family: var(--od-font-sans);
+    }
+    .od-carousel-slide {
+      width: 1080px;
+      height: 1350px;
+      box-sizing: border-box;
+      margin: 40px auto;
+      padding: 96px;
+      background: var(--od-canvas);
+      border: 1px solid var(--od-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .od-carousel-logo {
+      display: block;
+      width: 220px;
+      height: auto;
+    }
+    .od-carousel-kicker {
+      font-family: var(--od-font-mono);
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--od-fg-muted);
+      margin: 0;
+    }
+    h1 {
+      font-size: 96px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      margin: 0 0 24px;
+      max-width: 11ch;
+    }
+    h2 {
+      font-size: 64px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0 0 32px;
+      max-width: 15ch;
+    }
+    .od-carousel-accent {
+      color: var(--od-primary-fg);
+    }
+    .od-carousel-lede {
+      font-size: 30px;
+      color: var(--od-fg-body);
+      margin: 0;
+      max-width: 30ch;
+    }
+    .od-framework {
+      display: grid;
+      gap: 40px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .od-framework-item {
+      border-top: 1px solid var(--od-hairline);
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 24px;
+      align-items: baseline;
+    }
+    .od-framework-index {
+      font-family: var(--od-font-mono);
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      color: var(--od-primary-fg);
+    }
+    .od-framework-item h3 {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .od-framework-item p {
+      font-size: 26px;
+      color: var(--od-fg-body);
+      margin: 0;
+    }
+    .od-carousel-cta {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+      max-width: 20ch;
+    }
+    .od-carousel-signature {
+      font-family: var(--od-font-mono);
+      font-size: 22px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--od-fg-muted);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <section class="od-carousel-slide">
+    <img class="od-carousel-logo" src="../logos/optiond-logo-adaptive.svg" alt="Option/D" width="220" height="66">
+    <div>
+      <h1>Le cadre éditorial <span class="od-carousel-accent">Option/D</span></h1>
+      <p class="od-carousel-lede">Trois règles qui rendent chaque slide lisible en deux secondes.</p>
+    </div>
+    <p class="od-carousel-kicker">Carrousel — 3 slides</p>
+  </section>
+
+  <section class="od-carousel-slide">
+    <p class="od-carousel-kicker">02 — Le framework</p>
+    <ul class="od-framework">
+      <li class="od-framework-item">
+        <span class="od-framework-index">01</span>
+        <div>
+          <h3>Une seule idée par slide</h3>
+          <p>Titre en Geist 700 serré à -0.04em, jamais plus de deux niveaux de lecture.</p>
+        </div>
+      </li>
+      <li class="od-framework-item">
+        <span class="od-framework-index">02</span>
+        <div>
+          <h3>Contraste AA obligatoire</h3>
+          <p>Accent de marque pour les marks, accent AA pour le texte : 4,5:1 minimum vérifié.</p>
+        </div>
+      </li>
+      <li class="od-framework-item">
+        <span class="od-framework-index">03</span>
+        <div>
+          <h3>Zéro décor inutile</h3>
+          <p>Angle 0 px, aucune ombre, aucun dégradé : la grille fait le travail.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="od-carousel-kicker">Option/D — Éditorial</p>
+  </section>
+
+  <section class="od-carousel-slide">
+    <p class="od-carousel-kicker">03 — Prochaine étape</p>
+    <div>
+      <p class="od-carousel-cta">Reprenez la grille, publiez <span class="od-carousel-accent">plus vite</span>.</p>
+      <p class="od-carousel-lede">Enregistrez le carrousel, adaptez les tokens, diffusez.</p>
+    </div>
+    <p class="od-carousel-signature">— DAVID · DIGITAL —</p>
+  </section>
+</body>
+</html>
