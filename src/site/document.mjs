@@ -77,9 +77,9 @@ export function renderHtmlDocument({
   const typoHeader = renderToStaticMarkup(
     h(ds.SectionHeader, {
       index: '02',
-      eyebrow: 'Polices embarquées hors-ligne',
+      eyebrow: 'Polices Latin-only hors-ligne',
       title: 'Typographie Geist & Geist Mono',
-      description: 'Polices woff2 servies localement via @optiond/ds/fonts.css sans requête réseau externe.',
+      description: 'Polices Geist et Geist Mono Latin-only (woff2) servies localement via @optiond/ds/fonts.css sans requête réseau externe.',
     }),
   );
 
@@ -99,7 +99,7 @@ export function renderHtmlDocument({
       index: '04',
       eyebrow: 'Impression, Logos & Médias',
       title: 'Print & Médias',
-      description: 'Gabarits A4 OPCO, présentation 16:9, logos vectoriels, formats sociaux, sous-titres ASS et presets FFmpeg.',
+      description: 'Devis OPCO, devis commercial agents IA, fiche synthèse Niveau 2, deck 16:9, logos vectoriels, formats sociaux, sous-titres ASS et presets FFmpeg.',
     }),
   );
 
@@ -321,7 +321,7 @@ export function renderHtmlDocument({
         ${printMediaHeader}
         <div class="site-section-body">
           <div>
-            <h3 class="site-subsection-title">Gabarits Print (A4 OPCO &amp; Deck 16:9)</h3>
+            <h3 class="site-subsection-title">Gabarits Print (devis OPCO, devis agents IA, fiche Niveau 2 &amp; deck 16:9)</h3>
             <div class="site-media-grid">
               ${printTemplatesHtml}
             </div>

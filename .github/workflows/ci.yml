@@ -55,12 +55,16 @@ jobs:
             src/components.css \
             src/site/site.css \
             brand/logos/optiond-logo-adaptive.svg \
-            brand/templates/paper-devis-opco.html \
+            brand/templates/devis-formation-opco.html \
+            brand/templates/devis-commercial-agents.html \
+            brand/templates/fiche-david.html \
             brand/templates/deck-presentation.html \
             brand/media/social-og-1200x630.html \
             brand/media/social-linkedin-carousel-1080x1350.html \
             brand/media/social-youtube-thumb-1280x720.html \
-            site/templates/paper-devis-opco.html \
+            site/templates/devis-formation-opco.html \
+            site/templates/devis-commercial-agents.html \
+            site/templates/fiche-david.html \
             site/templates/deck-presentation.html
 
       - name: Verify od-ds lint rejecting violations
@@ -73,7 +77,9 @@ jobs:
         run: |
           for tpl in \
             test/fixtures/valid-paper.html \
-            brand/templates/paper-devis-opco.html \
+            brand/templates/devis-formation-opco.html \
+            brand/templates/devis-commercial-agents.html \
+            brand/templates/fiche-david.html \
             brand/templates/deck-presentation.html; do
             out="/tmp/ci-$(basename "$tpl")"
             node tools/ds-cli/bin/od-ds.mjs bundle "$tpl" --out "$out"

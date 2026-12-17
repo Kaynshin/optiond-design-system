@@ -11,9 +11,10 @@
     body {
       margin: 0;
       background: var(--od-canvas);
-      color: var(--od-fg);
+      color: var(--od-fg-body);
       font-family: var(--od-font-sans);
-      line-height: 1.5;
+      font-size: var(--od-text-body);
+      line-height: var(--od-leading-body);
     }
     .od-slide {
       display: flex;
@@ -38,6 +39,7 @@
       display: block;
       width: 140px;
       height: auto;
+      color: var(--od-fg-strong);
     }
     .od-slide-kicker {
       font-family: var(--od-font-mono);
@@ -52,6 +54,7 @@
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1.05;
+      color: var(--od-fg-strong);
       margin: 0;
       max-width: 22ch;
     }
@@ -62,6 +65,7 @@
       font-size: 2rem;
       font-weight: 700;
       letter-spacing: -0.03em;
+      color: var(--od-fg-strong);
       margin: 0 0 1rem;
       max-width: 26ch;
     }
@@ -131,6 +135,15 @@
     .od-closing .od-cover-lede {
       margin-left: auto;
       margin-right: auto;
+    }
+    @media screen and (max-width: 640px) {
+      .od-slide {
+        padding: 2rem 1.25rem;
+      }
+      .od-columns {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
     }
   </style>
 </head>
