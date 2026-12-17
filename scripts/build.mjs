@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -79,8 +79,8 @@ export const CONTRAST_CHECKS = [
   { theme: 'light', fg: '--od-fg', bg: '--od-surface-hover', minRatio: 4.5 },
   { theme: 'light', fg: '--od-primary-fg', bg: '--od-canvas', minRatio: 4.5 },
   { theme: 'light', fg: '--od-primary-fg', bg: '--od-primary-tint', minRatio: 4.5 },
-  { theme: 'light', fg: '#FFFFFF', bg: '--od-primary-solid', minRatio: 4.5 },
-  { theme: 'light', fg: '#FFFFFF', bg: '--od-primary-solid-hover', minRatio: 4.5 },
+  { theme: 'light', fg: '--od-primary-on-solid', bg: '--od-primary-solid', minRatio: 4.5 },
+  { theme: 'light', fg: '--od-primary-on-solid', bg: '--od-primary-solid-hover', minRatio: 4.5 },
   { theme: 'light', fg: '--od-canvas', bg: '--od-btn-primary-hover', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-fg', bg: '--od-canvas', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-fg-strong', bg: '--od-canvas', minRatio: 4.5 },
@@ -92,8 +92,9 @@ export const CONTRAST_CHECKS = [
   { theme: 'dark', fg: '--od-fg', bg: '--od-surface-hover', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-primary-fg', bg: '--od-canvas', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-primary-fg', bg: '--od-surface-card', minRatio: 4.5 },
-  { theme: 'dark', fg: '#FFFFFF', bg: '--od-primary-solid', minRatio: 4.5 },
-  { theme: 'dark', fg: '#FFFFFF', bg: '--od-primary-solid-hover', minRatio: 4.5 },
+  { theme: 'dark', fg: '--od-primary-fg', bg: '--od-primary-tint', minRatio: 4.5 },
+  { theme: 'dark', fg: '--od-primary-on-solid', bg: '--od-primary-solid', minRatio: 4.5 },
+  { theme: 'dark', fg: '--od-primary-on-solid', bg: '--od-primary-solid-hover', minRatio: 4.5 },
   { theme: 'dark', fg: '--od-canvas', bg: '--od-btn-primary-hover', minRatio: 4.5 },
 ];
 
@@ -142,7 +143,7 @@ function parseCustomProperties(block) {
 }
 
 export function parseTokensCss(css) {
-  const lightBlock = extractBlock(css, /:root\s*\{([\s\S]*?)\}/);
+  const lightBlock = extractBlock(css, /:root(?:\s*,\s*\[data-theme=["']light["']\])?\s*\{([\s\S]*?)\}/);
   const darkBlock = extractBlock(css, /\[data-theme=["']dark["']\]\s*,\s*\.dark\s*\{([\s\S]*?)\}/);
   return {
     light: parseCustomProperties(lightBlock),
@@ -333,10 +334,11 @@ function buildLlmsTxt(pkg) {
     '## Exports',
     '- `@optiond/ds/tokens.css`: `:root` + `[data-theme="dark"], .dark` `--od-*` variables (no `@font-face`)',
     '- `@optiond/ds/tailwind.css`: Tailwind v4 `@custom-variant dark` + `@theme inline`',
+    '- `@optiond/ds/components.css`: `@layer components` editorial primitives',
+    '- `@optiond/ds/react`: 10 React 18/19 components (ESM, `.d.ts`, `ThemeToggle` client-only)',
     '- `@optiond/ds/print.css`: `@media print` `paper` (A4) & `deck` (16:9 `.od-slide`)',
     '- `@optiond/ds/fonts.css`: Offline Geist & Geist Mono woff2 `@font-face`',
-    '- `@optiond/ds/ai-manifest.json`: Machine-readable tokens, invariants, WCAG AA ratios',
-    '- `@optiond/ds/BRAND-AGENT.md`: Agent guardrails and print/CLI reference',
+    '- `@optiond/ds/ai-manifest.json`, `llms.txt`, `BRAND-AGENT.md`: AI manifests',
     '',
     '## CLI (`tools/ds-cli`)',
     '- `od-ds lint <file>` | `od-ds pdf <in.html> --out <out.pdf> [--profile paper|deck]` | `od-ds bundle <in.html> --out <standalone.html>`',
@@ -378,7 +380,8 @@ function buildBrandAgentMd(pkg, parsedTokens, contrastResults) {
     '- **deck** (`[data-print-profile="deck"]`, `.od-print-deck`): `16in 9in`, `0` margin, `#0A0A0A` canvas, `#FFFFFF` ink, `#FF1A7C` primary fg, `.od-slide` full-bleed pagination.',
     '',
     '## Exports & CLI',
-    '- CSS: `@optiond/ds/tokens.css`, `@optiond/ds/tailwind.css`, `@optiond/ds/print.css`, `@optiond/ds/fonts.css`',
+    '- CSS: `@optiond/ds/tokens.css`, `@optiond/ds/tailwind.css`, `@optiond/ds/components.css`, `@optiond/ds/print.css`, `@optiond/ds/fonts.css`',
+    '- React: `@optiond/ds/react` (`Wordmark`, `Signature`, `Button`, `Input`, `Card`, `Badge`, `SectionHeader`, `ThemeToggle`, `Callout`, `Container`)',
     '- AI: `@optiond/ds/ai-manifest.json`, `@optiond/ds/llms.txt`, `@optiond/ds/BRAND-AGENT.md`',
     '- CLI (`tools/ds-cli`): `od-ds lint <file>`, `od-ds pdf <in.html> --out <out.pdf> [--profile paper|deck]`, `od-ds bundle <in.html> --out <standalone.html>`',
     '',
@@ -404,14 +407,33 @@ function assertBudgets(artifacts) {
   return { manifestBytes, llmsBytes, brandAgentLines };
 }
 
+export function validateComponentsCss(css) {
+  const trimmed = css.trim();
+  if (!/^@layer\s+components\s*\{[\s\S]*\}$/.test(trimmed)) {
+    throw new Error('src/components.css must be fully wrapped inside @layer components { ... }');
+  }
+  if (/@font-face\b/i.test(css)) {
+    throw new Error('src/components.css must not contain @font-face declarations');
+  }
+  const hexMatch = css.match(/(?<![0-9A-Za-z_&-])#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{4}|[0-9A-Fa-f]{3})(?![0-9A-Za-z_-])/);
+  if (hexMatch) {
+    throw new Error(`src/components.css must not contain hardcoded hex colors (found ${hexMatch[0]})`);
+  }
+}
+
 export function build() {
   const pkg = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8'));
   const tokensCss = readFileSync(resolve(SRC_DIR, 'tokens.css'), 'utf8');
   const printCss = readFileSync(resolve(SRC_DIR, 'print.css'), 'utf8');
   const fontsCss = readFileSync(resolve(SRC_DIR, 'fonts.css'), 'utf8');
+  const componentsCssPath = resolve(SRC_DIR, 'components.css');
+  const componentsCss = existsSync(componentsCssPath) ? readFileSync(componentsCssPath, 'utf8') : null;
 
   if (/@font-face\b/i.test(tokensCss)) {
     throw new Error('src/tokens.css must not contain @font-face declarations');
+  }
+  if (componentsCss !== null) {
+    validateComponentsCss(componentsCss);
   }
 
   const parsedTokens = parseTokensCss(tokensCss);
@@ -424,13 +446,29 @@ export function build() {
 
   const metrics = assertBudgets({ aiManifest, llmsTxt, brandAgentMd });
 
-  rmSync(DIST_DIR, { recursive: true, force: true });
+  mkdirSync(DIST_DIR, { recursive: true });
+  for (const owned of [
+    'tokens.css',
+    'print.css',
+    'fonts.css',
+    'tailwind.css',
+    'components.css',
+    'ai-manifest.json',
+    'llms.txt',
+    'BRAND-AGENT.md',
+    'fonts',
+  ]) {
+    rmSync(resolve(DIST_DIR, owned), { recursive: true, force: true });
+  }
   mkdirSync(resolve(DIST_DIR, 'fonts'), { recursive: true });
 
   writeFileSync(resolve(DIST_DIR, 'tokens.css'), tokensCss);
   writeFileSync(resolve(DIST_DIR, 'print.css'), printCss);
   writeFileSync(resolve(DIST_DIR, 'fonts.css'), fontsCss);
   writeFileSync(resolve(DIST_DIR, 'tailwind.css'), tailwindCss);
+  if (componentsCss !== null) {
+    writeFileSync(resolve(DIST_DIR, 'components.css'), componentsCss);
+  }
   writeFileSync(resolve(DIST_DIR, 'ai-manifest.json'), aiManifest);
   writeFileSync(resolve(DIST_DIR, 'llms.txt'), llmsTxt);
   writeFileSync(resolve(DIST_DIR, 'BRAND-AGENT.md'), brandAgentMd);
@@ -441,6 +479,9 @@ export function build() {
   console.log(`WCAG AA contrast: ${contrastResults.length}/${contrastResults.length} pairs passed (min ${minRatio.toFixed(2)}:1 >= 4.5:1)`);
   console.log(`dist/tokens.css: ${Buffer.byteLength(tokensCss, 'utf8')} bytes (${Object.keys(parsedTokens.light).length} light, ${Object.keys(parsedTokens.dark).length} dark tokens)`);
   console.log(`dist/tailwind.css: ${Buffer.byteLength(tailwindCss, 'utf8')} bytes`);
+  if (componentsCss !== null) {
+    console.log(`dist/components.css: ${Buffer.byteLength(componentsCss, 'utf8')} bytes`);
+  }
   console.log(`dist/print.css: ${Buffer.byteLength(printCss, 'utf8')} bytes`);
   console.log(`dist/fonts.css: ${Buffer.byteLength(fontsCss, 'utf8')} bytes (+ fonts copied)`);
   console.log(`dist/ai-manifest.json: ${metrics.manifestBytes} / ${BUDGETS.aiManifestBytes} bytes`);

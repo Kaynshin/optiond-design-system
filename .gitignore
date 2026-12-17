@@ -1,6 +1,7 @@
 node_modules/
 tools/ds-cli/node_modules/
-dist/
+/dist/
+/site/
 .DS_Store
 *.log
 coverage/
