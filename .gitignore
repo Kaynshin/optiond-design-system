@@ -1,10 +1,7 @@
 node_modules/
+tools/ds-cli/node_modules/
 dist/
 .DS_Store
 *.log
-.changeset/*.md
-!.changeset/README.md
-.claude/
-storybook-static/
-.gstack/
 coverage/
+tmp/
