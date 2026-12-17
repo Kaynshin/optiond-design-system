@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-print-profile="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Option/D — Document Paper</title>
+  <link rel="stylesheet" href="../../dist/tokens.css">
+  <link rel="stylesheet" href="../../dist/print.css">
+  <link rel="stylesheet" href="../../dist/fonts.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 2rem;
+      background: var(--od-canvas);
+      color: var(--od-fg);
+      font-family: var(--od-font-sans);
+    }
+    .od-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--od-hairline);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .od-wordmark {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .od-wordmark-slash {
+      color: var(--od-accent);
+    }
+    .od-card {
+      background: var(--od-surface-card);
+      border: 1px solid var(--od-hairline);
+      border-radius: var(--od-radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.625rem 0.75rem;
+      border-bottom: 1px solid var(--od-hairline);
+    }
+    th {
+      font-family: var(--od-font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--od-fg-muted);
+    }
+    .od-signature {
+      margin-top: 2rem;
+      font-family: var(--od-font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--od-fg-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="od-header">
+    <img src="./logo.svg" alt="Option/D" width="140" height="36">
+    <span class="od-wordmark">Option<span class="od-wordmark-slash">/D</span></span>
+  </header>
+  <main>
+    <section class="od-card">
+      <h1>Proposition technique</h1>
+      <p>Architecture de formation IA hors-ligne conforme au système de design Option/D.</p>
+    </section>
+    <table>
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Durée</th>
+          <th>Format</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Fondations IA</td>
+          <td>1 jour</td>
+          <td>Présentiel</td>
+        </tr>
+        <tr>
+          <td>Atelier Agents</td>
+          <td>1 jour</td>
+          <td>Pratique</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <footer class="od-signature">— DAVID · DIGITAL —</footer>
+</body>
+</html>
