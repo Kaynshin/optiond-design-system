@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+    branches:
+      - dev
+      - main
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build @optiond/ds
+        run: npm run build
+
+      - name: Install ds-cli dependencies
+        working-directory: tools/ds-cli
+        run: npm ci
+
+      - name: Verify od-ds lint passing fixtures
+        run: node tools/ds-cli/bin/od-ds.mjs lint test/fixtures/valid-paper.html test/fixtures/valid-deck.html test/fixtures/logo.svg
+
+      - name: Verify od-ds lint rejecting violations
+        run: |
+          ! node tools/ds-cli/bin/od-ds.mjs lint test/fixtures/bad-hex.html
+          ! node tools/ds-cli/bin/od-ds.mjs lint test/fixtures/bad-gfonts.html
+          ! node tools/ds-cli/bin/od-ds.mjs lint test/fixtures/bad-signature.html
+
+      - name: Verify od-ds bundle standalone HTML
+        run: |
+          node tools/ds-cli/bin/od-ds.mjs bundle test/fixtures/valid-paper.html --out /tmp/ci-standalone.html
+          grep -q "data:font/woff2;base64," /tmp/ci-standalone.html
+          ! (grep -Eo 'https?://[^"'\'' <>)]+' /tmp/ci-standalone.html | grep -v '^http://www.w3.org/2000/svg$')
