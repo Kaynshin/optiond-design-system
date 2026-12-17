@@ -3,7 +3,10 @@
   "version": "1.0.0-dev.0",
   "description": "Option/D design system (Editorial — bis 2027): CSS tokens, Tailwind v4 preset, React components, print profiles, offline fonts, and AI brand manifests.",
   "type": "module",
-  "license": "MIT",
+  "license": "(MIT AND OFL-1.1)",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22.0.0"
   },
@@ -15,7 +18,10 @@
     "**/*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE",
+    "TRADEMARKS.md"
   ],
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0"
