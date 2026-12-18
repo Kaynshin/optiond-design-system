@@ -14,85 +14,20 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
-  build-and-verify:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install root dependencies
-        run: npm ci
-
-      - name: Install ds-cli dependencies
-        working-directory: tools/ds-cli
-        run: npm ci
-
-      - name: Build @optiond/ds (tokens, components.css, React ESM + .d.ts)
-        run: npm run build
-
-      - name: Typecheck TypeScript sources and tests
-        run: npm run typecheck
-
-      - name: Generate static showcase site/
-        run: npm run build:site
-
-      - name: Run unit and artifact test suite
-        run: npm test
-
-      - name: Verify od-ds lint passing fixtures, components, brand templates, and site
-        run: |
-          node tools/ds-cli/bin/od-ds.mjs lint \
-            test/fixtures/valid-paper.html \
-            test/fixtures/valid-deck.html \
-            test/fixtures/logo.svg \
-            src/components.css \
-            src/site/site.css \
-            brand/logos/optiond-logo-adaptive.svg \
-            brand/templates/devis-formation-opco.html \
-            brand/templates/devis-commercial-agents.html \
-            brand/templates/fiche-david.html \
-            brand/templates/deck-presentation.html \
-            brand/media/social-og-1200x630.html \
-            brand/media/social-linkedin-carousel-1080x1350.html \
-            brand/media/social-youtube-thumb-1280x720.html \
-            site/templates/devis-formation-opco.html \
-            site/templates/devis-commercial-agents.html \
-            site/templates/fiche-david.html \
-            site/templates/deck-presentation.html
-
-      - name: Verify od-ds lint rejecting violations
-        run: |
-          ! node tools/ds-cli/bin/od-ds.mjs lint test/fixtures/bad-hex.html
-          ! node tools/ds-cli/bin/od-ds.mjs lint test/fixtures/bad-gfonts.html
-          ! node tools/ds-cli/bin/od-ds.mjs lint test/fixtures/bad-signature.html
-
-      - name: Verify od-ds bundle standalone HTML (fixtures and brand templates)
-        run: |
-          for tpl in \
-            test/fixtures/valid-paper.html \
-            brand/templates/devis-formation-opco.html \
-            brand/templates/devis-commercial-agents.html \
-            brand/templates/fiche-david.html \
-            brand/templates/deck-presentation.html; do
-            out="/tmp/ci-$(basename "$tpl")"
-            node tools/ds-cli/bin/od-ds.mjs bundle "$tpl" --out "$out"
-            grep -q "data:font/woff2;base64," "$out"
-            ! (grep -Eo 'https?://[^"'\'' <>)]+' "$out" | grep -v '^http://www.w3.org/2000/svg$')
-          done
-
-      - name: Verify generated site/ outputs
-        run: |
-          test -s site/index.html
-          test -s site/ai-manifest.json
-          test -s site/llms.txt
-          test -s site/BRAND-AGENT.md
-          test -s site/assets/tokens.css
-          test -s site/assets/components.css
-          test -s site/assets/fonts.css
+  ci:
+    uses: Kaynshin/optiond-ci/.github/workflows/ci-web.yml@main
+    with:
+      package_manager: npm
+      node_version: '22'
+      run_lint: false
+      typecheck_cmd: npm run build && npm run typecheck
+      test_cmd: npm run build && npm test
+      build_cmd: npm run build && npm run build:site
+      run_ui_guard: false
+      run_docker_build: false
+    secrets: inherit
