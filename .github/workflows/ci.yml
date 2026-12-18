@@ -26,7 +26,7 @@ jobs:
       node_version: '22'
       run_lint: false
       typecheck_cmd: npm run build && npm run typecheck
-      test_cmd: npm run build && npm test
+      test_cmd: npm --prefix tools/ds-cli ci && npm run build && npm test
       build_cmd: npm run build && npm run build:site
       run_ui_guard: false
       run_docker_build: false
